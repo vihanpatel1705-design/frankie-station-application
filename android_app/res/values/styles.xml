@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/beige_bg</item>
+        <item name="android:statusBarColor">@color/beige_top</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/beige_bg</item>
+    </style>
+    <color name="beige_bg">#F7F1E7</color>
+    <color name="beige_top">#F1E3CE</color>
+</resources>

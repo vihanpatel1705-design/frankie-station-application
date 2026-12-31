@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="meta-theme-color" content="#F7F1E7" />
+  <meta name="color-scheme" content="light dark" />
+  <script>(function(){try{if(window.location.protocol==="file:"){var d=String(window.location.pathname||"")+String(window.location.search||"");if(/\/(?:orders\/\d+\/track|track\/\d+)/i.test(d)||/[?&](?:track|order)=\d+/i.test(d)){try{sessionStorage.setItem("fs_pending_deep_link",d);}catch(_s){}}var r=localStorage.getItem("fs_apk_auth_user_v1");var u=r?JSON.parse(r):null;if(!u||!u.uid||!u.emailVerified){window.location.replace("login.html");}}}catch(_e){window.location.replace("login.html");}})();</script>
+  <title>Frankie Station — Pure Veg &amp; Cheese Frankies</title>
+  <script>(function(){try{var t=localStorage.getItem('fs_customer_theme_v1')||'beige';var r=(t==='system')?((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'):t;if(r!=='dark'&&r!=='light'&&r!=='beige')r='beige';document.documentElement.setAttribute('data-theme',r==='beige'?'':r);document.documentElement.style.colorScheme=(r==='dark')?'dark':'light';var c=(r==='dark')?'#120F0D':(r==='light'?'#FFFFFF':'#F7F1E7');var m=document.getElementById('meta-theme-color');if(m)m.setAttribute('content',c);if(window.FrankieAndroidBridge&&typeof window.FrankieAndroidBridge.setSystemTheme==='function'){window.FrankieAndroidBridge.setSystemTheme(r);}}catch(_e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/customer.css" />
+</head>
+<body>
+  <!-- Slim Top Sync / Navigation Progress Loader -->
+  <div class="fs-top-loader" id="fs-top-loader" aria-hidden="true"><div class="fs-top-loader-bar"></div></div>
+
+  <!-- App Boot Splash Loader -->
+  <div class="fs-app-loader" id="fs-app-loader" role="status" aria-live="polite">
+    <div class="fs-loader-card">
+      <div class="fs-loader-flame-ring">
+        <div class="fs-loader-flame" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2c.5 3.2-1.5 5.2-3 7-1.2 1.5-2 3-2 4.8A5 5 0 0 0 12 19a5 5 0 0 0 5-5.2c0-2.5-1.5-4.3-2.5-5.8-.5 1.3-1.4 2-2.2 2.2.4-2.1.3-4.8-.3-8.2Z" fill="currentColor" stroke="none"/>
+            <path d="M12 19a2.5 2.5 0 0 1-2.5-2.5c0-1.4 1-2.4 2.5-3.8 1.5 1.4 2.5 2.4 2.5 3.8A2.5 2.5 0 0 1 12 19Z" fill="#B45309" stroke="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="fs-loader-brand">Frankie Station</div>
+      <div class="fs-loader-badge hidden" id="fs-loader-badge">Live Order Tracker</div>
+      <div class="fs-loader-sub" id="fs-loader-sub">Heating the tawa &amp; loading live menu...</div>
+      <div class="fs-loader-progress"><span></span></div>
+    </div>
+  </div>
+  <script>(function(){try{var src=String(window.location.pathname||"")+String(window.location.search||"");if(!/\/(?:orders\/\d+\/track|track\/\d+)/i.test(src)&&!/[?&](?:track|order)=\d+/i.test(src)){src=String(sessionStorage.getItem("fs_pending_deep_link")||"");}var m=src.match(/\/(?:orders\/(\d+)\/track|track\/(\d+))|[?&](?:track|order)=(\d+)/i);if(m){var n=m[1]||m[2]||m[3];var b=document.getElementById("fs-loader-badge");var s=document.getElementById("fs-loader-sub");if(b)b.classList.remove("hidden");if(s)s.textContent="Opening Live Tracker for Order #"+n+"...";}}catch(_e){}})();</script>
+  <!-- Sticky Top App Header + Service Tabs (Beige Theme) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-brand-wrap">
+        <a href="/" class="brand-icon-link" data-nav="menu" aria-label="Frankie Station Home">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2c.5 3.2-1.5 5.2-3 7-1.2 1.5-2 3-2 4.8A5 5 0 0 0 12 19a5 5 0 0 0 5-5.2c0-2.5-1.5-4.3-2.5-5.8-.5 1.3-1.4 2-2.2 2.2.4-2.1.3-4.8-.3-8.2Z" fill="currentColor" stroke="none"/>
+              <path d="M12 19a2.5 2.5 0 0 1-2.5-2.5c0-1.4 1-2.4 2.5-3.8 1.5 1.4 2.5 2.4 2.5 3.8A2.5 2.5 0 0 1 12 19Z" fill="#B45309" stroke="none"/>
+            </svg>
+          </div>
+        </a>
+        <button type="button" class="header-loc-btn" id="btn-live-location" title="Set or detect live location">
+          <div class="brand-title">
+            <svg class="loc-pin-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span id="header-loc-title">Frankie Station</span>
+            <span class="brand-caret">▾</span>
+          </div>
+          <div class="brand-subtitle" id="header-location-text">Tap to detect live location • Pure Veg</div>
+        </button>
+      </div>
+
+      <nav class="top-nav" aria-label="Customer Navigation">
+        <button type="button" class="top-nav-btn active" data-tab="menu">
+          <span>Menu</span>
+        </button>
+        <button type="button" class="top-nav-btn" data-tab="track">
+          <span>Track Order</span>
+        </button>
+        <button type="button" class="top-nav-btn" data-tab="orders">
+          <span>My Orders</span>
+          <span class="nav-count-pill hidden" id="nav-orders-count">0</span>
+        </button>
+        <button type="button" class="top-nav-btn" data-tab="account">
+          <span>Account</span>
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <div class="kitchen-status-pill" id="kitchen-status-pill">
+          <span class="dot-emerald"></span>
+          <span id="kitchen-status-text">Kitchen Open</span>
+        </div>
+        <button type="button" class="header-avatar-btn" id="btn-open-account" title="My Profile &amp; Preferences" aria-label="My Account">
+          <span id="header-avatar-initials">FS</span>
+        </button>
+        <button type="button" class="header-logout-btn" id="btn-logout" title="Sign Out">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span class="header-logout-label">Logout</span>
+        </button>
+        <button type="button" class="header-cart-btn" id="btn-header-cart" aria-label="View Cart">
+          <span class="header-cart-icon-wrap" aria-hidden="true">
+            <svg class="ico-sm" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="21" r="1"/>
+              <circle cx="19" cy="21" r="1"/>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+            </svg>
+            <span class="cart-badge is-zero" id="header-cart-badge">0</span>
+          </span>
+          <span class="header-cart-label">Cart</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <!-- ==================== TAB 1: MENU & DISCOVERY ==================== -->
+    <section class="view-section active" id="view-menu">
+      <!-- Warm Beige Service Header + Search + Switchable VEG / CHEESE Toggle + Quick Icons + Promo Cards -->
+      <div class="beige-stage">
+        <!-- Folder-Style Service Mode Tabs -->
+        <div class="service-tabs-row" role="tablist" aria-label="Service Modes">
+          <button type="button" class="service-tab active" data-service="menu">
+            <svg class="svc-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            <span>Frankies</span>
+          </button>
+          <button type="button" class="service-tab" data-service="fast10">
+            <span class="svc-badge">10 MIN</span>
+            <svg class="svc-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Quick Grill</span>
+          </button>
+          <button type="button" class="service-tab" data-service="dinein">
+            <svg class="svc-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18"/><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 10V7"/><path d="M10 7h4"/></svg>
+            <span>Dine-In</span>
+          </button>
+          <button type="button" class="service-tab" data-service="track">
+            <svg class="svc-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Live Track</span>
+          </button>
+        </div>
+
+        <div class="beige-stage-body">
+          <!-- Search Bar + Switchable VEG / CHEESE Toggle Button (No Non-Veg) -->
+          <div class="search-toggle-row">
+            <div class="search-pill-box" id="search-pill-box">
+              <svg class="search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <div class="search-input-wrap">
+                <input
+                  type="text"
+                  id="menu-search"
+                  class="menu-search-input"
+                  aria-label="Search Frankies"
+                  autocomplete="off"
+                />
+                <span class="search-anim-hint" id="search-anim-hint" aria-hidden="true">
+                  Search '<span class="search-anim-word" id="search-anim-word">Classic Veg Aloo</span>'
+                </span>
+              </div>
+              <span class="search-pureveg-tag" title="100% Vegetarian Kitchen">
+                <span class="veg-symbol" aria-hidden="true"><span></span></span>
+                <span>Pure Veg</span>
+              </span>
+            </div>
+
+            <!-- Switchable VEG <-> CHEESE Toggle Button -->
+            <div
+              class="vc-switch-card"
+              id="veg-cheese-switch"
+              data-mode="all"
+              role="group"
+              aria-label="Switch between Veg and Cheese Frankies"
+            >
+              <div class="vc-labels-row">
+                <button type="button" class="vc-label-btn" data-vc="veg" title="Show Veg Frankies">
+                  <span class="veg-dot-xs"></span>VEG
+                </button>
+                <button type="button" class="vc-label-btn" data-vc="cheese" title="Show Cheese &amp; Paneer Frankies">
+                  <span class="cheese-dot-xs"></span>CHEESE
+                </button>
+              </div>
+              <button
+                type="button"
+                class="vc-track-btn"
+                id="btn-vc-cycle"
+                aria-label="Toggle Veg or Cheese filter"
+                title="Click to switch Veg / Cheese / All"
+              >
+                <span class="vc-track">
+                  <span class="vc-thumb"></span>
+                </span>
+                <span class="vc-mode-caption" id="vc-mode-caption">ALL</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Instant Frankie Types & Live Search Results Panel -->
+          <div class="search-live-panel hidden" id="search-live-panel">
+            <div class="search-live-head">
+              <span class="search-live-title" id="search-live-title">Select Frankie Type or Search</span>
+              <button type="button" class="btn-close-search" id="btn-close-search">Close ✕</button>
+            </div>
+            <div class="search-type-chips" id="search-type-chips">
+              <button type="button" class="stype-chip active" data-stype="all">All Types</button>
+              <button type="button" class="stype-chip" data-stype="Veg">Pure Veg</button>
+              <button type="button" class="stype-chip" data-stype="Paneer &amp; Cheese">Paneer &amp; Cheese</button>
+              <button type="button" class="stype-chip" data-stype="Special">Special</button>
+            </div>
+            <div class="search-live-results" id="search-live-results"></div>
+          </div>
+
+          <!-- Zomato/Swiggy Category Icon Strip -->
+          <div class="icon-strip" id="menu-category-pills">
+            <button type="button" class="icon-filter-btn active" data-filter="all">
+              <span class="icon-tile icon-tile-img"><img src="images/classic-veg-aloo.jpg" alt="All" /></span>
+              <span>All</span>
+            </button>
+            <button type="button" class="icon-filter-btn" data-filter="under99">
+              <span class="icon-tile icon-tile-deal">₹99</span>
+              <span>Under ₹99</span>
+            </button>
+            <button type="button" class="icon-filter-btn" data-filter="cheese">
+              <span class="icon-tile icon-tile-img"><img src="images/cheese-overload.jpg" alt="Cheese" /></span>
+              <span>Cheese</span>
+            </button>
+            <button type="button" class="icon-filter-btn" data-filter="special">
+              <span class="icon-tile icon-tile-img"><img src="images/station-special.jpg" alt="Special" /></span>
+              <span>Special</span>
+            </button>
+            <button type="button" class="icon-filter-btn" data-filter="fast10">
+              <span class="icon-tile icon-tile-fast">⚡</span>
+              <span>10-Min</span>
+            </button>
+            <button type="button" class="icon-filter-btn" data-filter="favorites">
+              <span class="icon-tile icon-tile-fav">♥</span>
+              <span>Saved</span>
+            </button>
+          </div>
+
+          <!-- Warm Beige Banner Carousel & Highlight Offer Cards + Quick Token Lookup -->
+          <div class="beige-hero-panel">
+            <div class="hero-top-flex">
+              <div class="hero-copy">
+                <div class="hero-kicker" id="hero-slide-kicker">CRAFTED FRESH IN BEIGE-GOLD TAWA BUTTER • NO NON-VEG</div>
+                <h1 class="hero-title" id="hero-slide-title">Fresh Pure Veg &amp; Cheese Frankies</h1>
+                <p class="hero-sub" id="hero-slide-sub">Switch cleanly between Classic Veg and Loaded Cheese rolls, customize your spice, and track every flip on the live counter.</p>
+                <div class="hero-carousel-dots" id="hero-carousel-dots" aria-label="Banner Slides">
+                  <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+                  <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+                  <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+                </div>
+              </div>
+              <form class="hero-quick-track" id="form-hero-track">
+                <div class="hero-track-label">Track live token</div>
+                <div class="hero-track-row">
+                  <input
+                    type="number"
+                    id="hero-track-input"
+                    class="hero-track-input"
+                    placeholder="Order # (e.g. 113)"
+                    min="1"
+                  />
+                  <button type="submit" class="btn-dark-pill">Track →</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="beige-deals-grid">
+              <button type="button" class="deal-mini-card" data-deal="under99">
+                <span class="deal-kicker">POCKET FRIENDLY</span>
+                <strong>Starting ₹70</strong>
+                <span class="deal-sub">Classic Veg Aloo &amp; Tikki</span>
+              </button>
+              <button type="button" class="deal-mini-card" data-deal="cheese">
+                <span class="deal-kicker">CHEESE LOVERS</span>
+                <strong>Extra Melted</strong>
+                <span class="deal-sub">Cheese Overload &amp; Mayo</span>
+              </button>
+              <button type="button" class="deal-mini-card" data-deal="veg">
+                <span class="deal-kicker">100% PURE VEG</span>
+                <strong>Zero Non-Veg</strong>
+                <span class="deal-sub">Dedicated Pure Veg Grill</span>
+              </button>
+              <button type="button" class="deal-mini-card" data-deal="track113">
+                <span class="deal-kicker">KITCHEN TOKEN</span>
+                <strong>Live 5-Step Track</strong>
+                <span class="deal-sub">Watch Order #113 Live</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Segmented Switcher (TOP SELLING / FOOD IN 10 MINS) + Spotlight Cards -->
+      <div class="spotlight-section">
+        <div class="spotlight-header-row">
+          <div class="segmented-switcher" id="spotlight-switcher" role="tablist">
+            <button type="button" class="seg-btn active" data-spot="top_selling">TOP SELLING</button>
+            <button type="button" class="seg-btn" data-spot="fast10">FOOD IN 10 MINS</button>
+          </div>
+          <div class="spotlight-header-right">
+            <span class="spotlight-hint" id="spotlight-hint">Most ordered at Frankie Station</span>
+            <div class="spotlight-nav-arrows" id="spotlight-nav-arrows" aria-label="Carousel controls">
+              <button
+                type="button"
+                class="spotlight-nav-btn"
+                id="btn-spotlight-prev"
+                aria-label="Previous Frankies"
+                title="Previous Frankies"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"/>
+                  <path d="m12 19-7-7 7-7"/>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="spotlight-nav-btn"
+                id="btn-spotlight-next"
+                aria-label="Next Frankies"
+                title="Next Frankies"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-carousel" id="spotlight-carousel"></div>
+
+        <div class="spotlight-progress-wrap hidden" id="spotlight-progress-wrap" aria-hidden="true">
+          <div class="spotlight-progress-track">
+            <div class="spotlight-progress-thumb" id="spotlight-progress-thumb"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Section Divider -->
+      <div class="fs-section-divider" aria-hidden="true">
+        <span class="fs-divider-line"></span>
+        <span class="fs-divider-badge">FULL TAWA MENU</span>
+        <span class="fs-divider-line"></span>
+      </div>
+
+      <!-- Storefront Menu Grid + Sticky Order Tray -->
+      <div class="store-grid">
+        <div class="menu-column">
+          <div class="menu-section-head">
+            <div>
+              <h2 class="menu-section-title" id="menu-heading">All Pure Veg &amp; Cheese Frankies</h2>
+              <div class="menu-results-sub" id="menu-results-summary">Showing all 7 freshly prepared rolls</div>
+            </div>
+          </div>
+          <div class="menu-grid" id="menu-grid"></div>
+
+          <!-- Zomato / Swiggy Style Menu Section Ender -->
+          <div class="fs-section-ender" id="menu-section-ender">
+            <div class="fs-ender-rule">
+              <span></span>
+              <span class="fs-ender-pill" id="menu-ender-pill">✦ End of Menu ✦</span>
+              <span></span>
+            </div>
+            <div class="fs-ender-display">
+              <div class="fs-ender-kicker">100% PURE VEG &amp; CHEESE KITCHEN</div>
+              <div class="fs-ender-headline">Rolled fresh with love,<br>hot off the tawa!</div>
+              <p class="fs-ender-sub" id="menu-ender-sub">All 7 Pure Veg &amp; Loaded Cheese Frankies shown above • Prepared fresh to order</p>
+              <div class="fs-ender-actions">
+                <button type="button" class="btn-outline fs-ender-btn hidden" id="btn-ender-reset-filters">Show All Frankies</button>
+                <button type="button" class="btn-outline fs-ender-btn" id="btn-ender-top">Back to Top ↑</button>
+                <button type="button" class="btn-primary fs-ender-btn hidden" id="btn-ender-view-tray">View Order Tray →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Floating Cart Bar (Menu View Only) -->
+      <div class="mobile-cart-bar hidden" id="mobile-cart-bar">
+        <div>
+          <div class="mobile-bar-count" id="mobile-bar-count">0 items</div>
+          <div class="mobile-bar-total" id="mobile-bar-total">₹0</div>
+        </div>
+        <button type="button" class="btn-primary" id="btn-mobile-view-cart">View Order Tray →</button>
+      </div>
+    </section>
+
+    <!-- ==================== SUB-VIEW: YOUR ORDER TRAY PAGE ==================== -->
+    <section class="view-section" id="view-tray">
+      <div class="tray-page-shell">
+        <div class="tray-page-topbar">
+          <div class="tray-top-left">
+            <button type="button" class="prof-back-btn" id="btn-tray-back" aria-label="Back to Menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            </button>
+            <div>
+              <div class="tray-page-title-row">
+                <h2 class="prof-page-title">Your Order Tray</h2>
+                <span class="cart-token-badge" id="cart-next-token">Token #114</span>
+              </div>
+              <p class="tray-page-sub">Customize your rolls, choose delivery type, and proceed to payment.</p>
+            </div>
+          </div>
+          <button type="button" class="btn-clear-tray-page" id="btn-clear-cart">Clear Tray</button>
+        </div>
+
+        <div class="tray-empty-card hidden" id="tray-empty-card">
+          <div class="tray-empty-ico" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          </div>
+          <h3>Your Order Tray is empty</h3>
+          <p>Add freshly grilled Pure Veg or Cheese Frankies from the menu to place your order.</p>
+          <button type="button" class="btn-primary" id="btn-tray-browse-menu">Browse Menu →</button>
+        </div>
+
+        <div class="tray-single-wrap" id="cart-drawer">
+          <div class="cart-card tray-unified-card">
+            <div class="cart-header">
+              <div class="cart-title-row">
+                <span class="cart-subtitle">Order &amp; Pickup Details</span>
+              </div>
+              <button type="button" class="btn-tray-add-more-hdr" id="btn-tray-add-more">+ Add More</button>
+            </div>
+
+            <div class="cart-body tray-unified-body">
+              <div class="order-type-toggle">
+                <button type="button" class="order-type-btn active" data-type="Takeaway / Parcel">
+                  <span>🛍️</span><span>Takeaway / Parcel</span>
+                </button>
+                <button type="button" class="order-type-btn" data-type="Dine-In / Stall">
+                  <span>🍽️</span><span>Dine-In / Stall</span>
+                </button>
+              </div>
+
+              <div class="checkout-fields tray-checkout-fields">
+                <input
+                  type="text"
+                  id="cust-name"
+                  class="checkout-input tray-input-lg"
+                  placeholder="Your Name * (for token callout)"
+                  required
+                />
+                <div class="checkout-row-2">
+                  <input
+                    type="tel"
+                    id="cust-phone"
+                    class="checkout-input tray-input-lg"
+                    placeholder="Phone Number *"
+                    required
+                  />
+                  <input
+                    type="text"
+                    id="cust-note"
+                    class="checkout-input tray-input-lg"
+                    placeholder="Table # / Pickup Note"
+                  />
+                </div>
+              </div>
+
+              <div class="tray-inside-items-head">
+                <strong>Selected Frankies</strong>
+              </div>
+              <div class="cart-items-list tray-page-items" id="cart-items-list"></div>
+            </div>
+
+            <div class="cart-footer tray-page-footer">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">₹0</span>
+              </div>
+              <div class="summary-row">
+                <span>GST (5%)</span>
+                <span id="cart-gst">₹0</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-total">
+                <span>Total Payable</span>
+                <span id="cart-total">₹0</span>
+              </div>
+              <button type="button" class="btn-checkout" id="btn-place-order" disabled>
+                <span class="btn-checkout-cta" id="btn-checkout-cta">Place Order →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SUB-VIEW: FULL-SCREEN CHECKOUT & CARD PAYMENT PAGE ==================== -->
+    <section class="view-section" id="view-payment">
+      <div class="pay-page-shell">
+        <div class="pay-page-topbar">
+          <button type="button" class="pay-back-btn" id="btn-pay-modal-back" aria-label="Back">←</button>
+          <h2 class="pay-page-title" id="checkout-pay-title">Choose Payment Method</h2>
+        </div>
+
+        <div class="pay-order-summary-strip" id="pay-order-summary-strip">
+          <div>
+            <div class="pay-sum-kicker" id="pay-sum-kicker">Token #114 • Takeaway / Parcel</div>
+            <div class="pay-sum-sub" id="pay-sum-customer">Customer</div>
+          </div>
+          <div class="pay-sum-total-badge" id="pay-sum-total">₹0</div>
+        </div>
+
+        <div class="pay-page-body">
+          <!-- Step 1: Main 3 Payment Categories -->
+          <div class="pay-step-panel" id="pay-step-main">
+            <div class="pay-panel-subhead">Select how you would like to pay</div>
+            <button type="button" class="pay-choice-card" id="btn-pay-choice-cod" data-pay-category="cod">
+              <span class="pay-choice-ico pay-ico-cod" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+              </span>
+              <span class="pay-choice-copy">
+                <strong>Cash on Delivery</strong>
+                <span>Pay cash when collecting at counter or on delivery</span>
+              </span>
+              <span class="pay-choice-pill">Instant Token →</span>
+            </button>
+
+            <button type="button" class="pay-choice-card" id="btn-pay-choice-online" data-pay-category="online">
+              <span class="pay-choice-ico pay-ico-upi" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 10l2 2 4-4"/><path d="M10 18h4"/></svg>
+              </span>
+              <span class="pay-choice-copy">
+                <strong>Online Payments</strong>
+                <span>Google Pay, Paytm, PhonePe, Razorpay</span>
+              </span>
+              <span class="pay-choice-arrow">›</span>
+            </button>
+
+            <button type="button" class="pay-choice-card" id="btn-pay-choice-cards" data-pay-category="cards">
+              <span class="pay-choice-ico pay-ico-card" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+              </span>
+              <span class="pay-choice-copy">
+                <strong>Card</strong>
+                <span>Pay with Credit or Debit Card via Razorpay</span>
+              </span>
+              <span class="pay-choice-arrow">›</span>
+            </button>
+          </div>
+
+          <!-- Step 2: Online Payments App Picker -->
+          <div class="pay-step-panel hidden" id="pay-step-online">
+            <div class="pay-panel-subhead">Select an app to complete online payment</div>
+            <div class="pay-online-apps-grid" id="pay-online-apps-grid">
+              <button type="button" class="pay-app-tile" data-online-app="gpay">
+                <span class="pay-app-badge pay-badge-gpay">G</span>
+                <span class="pay-app-info">
+                  <strong>Google Pay UPI</strong>
+                  <span>Pay directly in Google Pay</span>
+                </span>
+                <span class="pay-app-go">›</span>
+              </button>
+              <button type="button" class="pay-app-tile" data-online-app="paytm">
+                <span class="pay-app-badge pay-badge-paytm">P</span>
+                <span class="pay-app-info">
+                  <strong>Paytm UPI</strong>
+                  <span>Pay directly in Paytm</span>
+                </span>
+                <span class="pay-app-go">›</span>
+              </button>
+              <button type="button" class="pay-app-tile" data-online-app="phonepe">
+                <span class="pay-app-badge pay-badge-phonepe">पे</span>
+                <span class="pay-app-info">
+                  <strong>PhonePe UPI</strong>
+                  <span>Pay directly in PhonePe</span>
+                </span>
+                <span class="pay-app-go">›</span>
+              </button>
+              <button type="button" class="pay-app-tile" data-online-app="razorpay">
+                <span class="pay-app-badge pay-badge-rzp">R</span>
+                <span class="pay-app-info">
+                  <strong>Razorpay</strong>
+                  <span>UPI, Wallets &amp; NetBanking</span>
+                </span>
+                <span class="pay-app-go">›</span>
+              </button>
+            </div>
+            <button type="button" class="pay-other-upi-btn" id="btn-pay-online-other" data-online-app="other">
+              <span>Other UPI Apps (BHIM, Amazon Pay, Bank UPI)</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <!-- Step 3: Direct UPI App Launch -->
+          <div class="pay-step-panel hidden" id="pay-step-upi-process">
+            <div class="pay-upi-hero-row">
+              <span class="pay-upi-app-pill" id="pay-upi-selected-app-pill">Google Pay</span>
+              <span class="pay-upi-mode-tag" id="pay-upi-mode-tag">Direct UPI</span>
+            </div>
+            <div class="pay-upi-direct-card" id="pay-upi-direct-card">
+              <div class="pay-upi-direct-badge" id="pay-upi-direct-badge">G</div>
+              <div class="pay-upi-direct-meta">
+                <div class="pay-upi-direct-amt" id="pay-upi-qr-amt">Pay ₹0</div>
+                <div class="pay-upi-direct-payee" id="pay-upi-qr-payee">To Frankie Station</div>
+                <div class="pay-upi-intent-status" id="pay-upi-intent-status">Ready to open directly in your UPI app on mobile.</div>
+                <div class="pay-upi-id-row hidden" id="pay-upi-id-row">
+                  <code id="pay-upi-id-code"></code>
+                  <button type="button" class="pay-copy-upi-btn" id="btn-pay-copy-upi">Copy</button>
+                </div>
+              </div>
+            </div>
+            <div class="pay-config-notice hidden" id="pay-upi-demo-note"></div>
+            <div class="pay-process-actions">
+              <a href="#" class="pay-open-app-btn hidden" id="btn-pay-upi-open-app">Open Google Pay App →</a>
+              <button type="button" class="btn-primary pay-confirm-btn" id="btn-pay-upi-confirm">I've Paid — Confirm Order &amp; Get Token →</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Razorpay Checkout Preview -->
+          <div class="pay-step-panel hidden" id="pay-step-gateway">
+            <div class="pay-gateway-card">
+              <div class="pay-gw-top-row">
+                <div>
+                  <div class="pay-gw-title" id="pay-gw-title">Razorpay Online Checkout</div>
+                  <div class="pay-gw-sub" id="pay-gw-sub">Secured by Razorpay Checkout • UPI, Wallets &amp; NetBanking</div>
+                </div>
+                <span class="pay-gw-shield">🔒 256-bit TLS</span>
+              </div>
+
+              <div class="pay-gw-breakdown">
+                <div class="pay-gw-row"><span>Payment Gateway</span><strong id="pay-gw-provider">Razorpay</strong></div>
+                <div class="pay-gw-row"><span>Selected Option</span><strong id="pay-gw-method-label">Razorpay Checkout</strong></div>
+                <div class="pay-gw-row"><span>Amount Payable</span><strong id="pay-gw-amt">₹0</strong></div>
+              </div>
+            </div>
+
+            <div class="pay-config-notice hidden" id="pay-gw-demo-note">
+              <strong>Test / Preview Mode:</strong> Add <code>RAZORPAY_KEY_ID</code> in <code>.env</code> (<code>rzp_test_...</code> or <code>rzp_live_...</code>) to launch live Razorpay Card &amp; Wallet Checkout. Click below to test the order receipt flow now.
+            </div>
+
+            <button type="button" class="btn-primary pay-confirm-btn" id="btn-pay-gw-submit">Pay Securely &amp; Get Token →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LIVE ORDER TRACKER ==================== -->
+    <section class="view-section" id="view-track">
+      <div class="track-search-card">
+        <div>
+          <h2 class="section-heading">Track Your Order Live</h2>
+          <p class="section-sub">Enter your order token number to watch real-time kitchen progress.</p>
+        </div>
+        <form class="track-lookup-form" id="form-track-lookup">
+          <input
+            type="number"
+            id="track-order-input"
+            class="track-number-input"
+            placeholder="Order # (e.g. 113)"
+            min="1"
+            required
+          />
+          <button type="submit" class="btn-primary">Check Status</button>
+        </form>
+      </div>
+
+      <div class="recent-tokens-bar" id="recent-tokens-bar"></div>
+      <div id="tracker-stage-container"></div>
+    </section>
+
+    <!-- ==================== TAB 3: MY ORDERS ==================== -->
+    <section class="view-section" id="view-orders">
+      <div class="orders-top-card">
+        <div>
+          <h2 class="section-heading">My Orders &amp; Receipts</h2>
+          <p class="section-sub">View orders placed from this device or search by Order # / Name / Phone.</p>
+        </div>
+        <form class="orders-search-form" id="form-orders-search">
+          <input
+            type="text"
+            id="orders-search-input"
+            class="checkout-input"
+            placeholder="Search Order #, Name, or Phone..."
+          />
+          <button type="submit" class="btn-outline">Search</button>
+        </form>
+      </div>
+
+      <div class="my-orders-grid" id="my-orders-grid"></div>
+
+      <div class="fs-section-ender fs-section-ender-compact" id="orders-section-ender">
+        <div class="fs-ender-rule">
+          <span></span>
+          <span class="fs-ender-pill" id="orders-ender-pill">✦ End of Orders ✦</span>
+          <span></span>
+        </div>
+        <p class="fs-ender-sub" style="margin:6px 0 10px;">Showing your recent counter &amp; online tokens</p>
+        <button type="button" class="btn-outline fs-ender-btn" id="btn-orders-ender-menu">Order Another Frankie ↑</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ACCOUNT, PREFERENCES & SETTINGS ==================== -->
+    <section class="view-section" id="view-account">
+      <div class="account-shell">
+        <!-- Warm Peach-Beige Profile Card -->
+        <div class="account-hero">
+          <div class="account-hero-top">
+            <button type="button" class="acc-back-btn" id="btn-account-back" aria-label="Back to Menu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="acc-top-actions">
+              <button type="button" class="acc-help-pill acc-gear-pill" id="btn-acc-scroll-settings" title="Jump to Settings">
+                <svg class="ico-xs" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                <span>Settings</span>
+              </button>
+              <button type="button" class="acc-help-pill" id="btn-account-help">Help</button>
+            </div>
+          </div>
+          <div class="account-identity-row">
+            <div class="account-identity-left">
+              <div class="acc-avatar-circle" id="acc-avatar-circle">FS</div>
+              <div>
+                <h2 class="acc-name"><span id="acc-display-name">Guest Customer</span><span class="acc-role-badge hidden" id="acc-role-badge"></span></h2>
+                <div class="acc-meta" id="acc-display-meta">Tap Edit profile to complete your details</div>
+                <button type="button" class="acc-edit-inline-link" id="btn-toggle-edit-profile">Edit profile ▸</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark Gold Membership Strip -->
+        <div class="acc-gold-strip" id="acc-club-card">
+          <div class="acc-gold-left">
+            <span class="acc-gold-crown" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7Zm3 16h14"/></svg>
+            </span>
+            <div>
+              <div class="acc-gold-title">Frankie Club • 100% Pure Veg</div>
+              <div class="acc-gold-sub" id="acc-club-main">0 orders placed from this device</div>
+            </div>
+          </div>
+          <span class="acc-gold-arrow">›</span>
+        </div>
+
+        <!-- 4 Quick Action Tiles Grid (Clean Vector SVG Icons) -->
+        <div class="acc-tiles-grid">
+          <button type="button" class="acc-tile-btn" id="tile-acc-tracker">
+            <span class="acc-tile-ico-svg">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <span class="acc-tile-lbl">Live Tracker</span>
+          </button>
+          <button type="button" class="acc-tile-btn" id="tile-acc-payment">
+            <span class="acc-tile-ico-svg">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+            </span>
+            <span class="acc-tile-lbl">Payment</span>
+            <span class="acc-tile-sub" id="acc-payment-sub">Cash on Delivery</span>
+          </button>
+          <button type="button" class="acc-tile-btn" id="tile-acc-spice">
+            <span class="acc-tile-ico-svg">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            </span>
+            <span class="acc-tile-lbl">Spice Pref</span>
+            <span class="acc-tile-sub" id="acc-spice-sub">Medium</span>
+          </button>
+          <button type="button" class="acc-tile-btn" id="tile-acc-edit">
+            <span class="acc-tile-ico-svg">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <span class="acc-tile-lbl">Your Profile</span>
+          </button>
+        </div>
+
+        <!-- "Food delivery" Card (Zomato-inspired structured section) -->
+        <div class="acc-menu-card">
+          <div class="acc-pref-header">Food delivery</div>
+          <button type="button" class="acc-menu-row" id="row-acc-orders">
+            <span class="acc-row-left">
+              <span class="acc-svg-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+              <span>Your orders</span>
+            </span>
+            <span class="acc-row-right"><span class="acc-row-count" id="acc-orders-count">0</span> ›</span>
+          </button>
+          <button type="button" class="acc-menu-row" id="row-acc-location">
+            <span class="acc-row-left">
+              <span class="acc-svg-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><circle cx="12" cy="9" r="2"/></svg></span>
+              <span>Address book &amp; Live location</span>
+            </span>
+            <span class="acc-row-right"><span class="acc-row-count" id="acc-loc-val">Detect</span> ›</span>
+          </button>
+          <button type="button" class="acc-menu-row" id="row-acc-favorites">
+            <span class="acc-row-left">
+              <span class="acc-svg-badge fav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+              <span>Your collections (Favorites)</span>
+            </span>
+            <span class="acc-row-right"><span class="acc-row-count" id="acc-fav-count">0</span> ›</span>
+          </button>
+          <button type="button" class="acc-menu-row" id="row-acc-vc-mode">
+            <span class="acc-row-left">
+              <span class="acc-svg-badge veg"><span class="veg-symbol" aria-hidden="true"><span></span></span></span>
+              <span>Veg / Cheese Mode</span>
+            </span>
+            <span class="acc-row-right"><span class="acc-row-count" id="acc-vc-mode-val">All</span> ›</span>
+          </button>
+          <button type="button" class="acc-menu-row" id="row-acc-manage-prefs">
+            <span class="acc-row-left">
+              <span class="acc-svg-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></span>
+              <span>Manage preferences</span>
+            </span>
+            <span class="acc-row-right"><span class="acc-row-count" id="acc-pref-val">Medium</span> ›</span>
+          </button>
+          <button type="button" class="acc-menu-row" id="row-acc-appearance">
+            <span class="acc-row-left">
+              <span class="acc-svg-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span>
+              <span>Appearance</span>
+            </span>
+            <span class="acc-row-right"><span class="acc-row-count" id="acc-theme-val">Warm Beige</span> ›</span>
+          </button>
+          <button type="button" class="acc-menu-row" id="row-acc-payment-row">
+            <span class="acc-row-left">
+              <span class="acc-svg-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
+              <span>Payment methods</span>
+            </span>
+            <span class="acc-row-right"><span class="acc-row-count" id="acc-pay-row-val">Counter</span> ›</span>
+          </button>
+          <button type="button" class="acc-menu-row" id="row-acc-kitchen">
+            <span class="acc-row-left">
+              <span class="acc-svg-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+              <span>Online ordering help</span>
+            </span>
+            <span class="acc-row-right"><span class="acc-row-tag">LIVE</span> ›</span>
+          </button>
+        </div>
+
+        <!-- "More" Card (Zomato-inspired bottom section) -->
+        <div class="acc-menu-card acc-more-card" id="acc-more-section">
+          <div class="acc-pref-header">More</div>
+          <button type="button" class="acc-menu-row" id="row-more-your-feedback">
+            <span class="acc-row-left">
+              <span class="acc-svg-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></span>
+              <span>Feedback</span>
+            </span>
+            <span class="acc-row-right"><span class="acc-row-count hidden" id="acc-feedback-count">0</span> ›</span>
+          </button>
+          <button type="button" class="acc-menu-row" id="row-more-about">
+            <span class="acc-row-left">
+              <span class="acc-svg-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+              <span>About</span>
+            </span>
+            <span class="acc-row-right">›</span>
+          </button>
+          <button type="button" class="acc-menu-row" id="row-acc-veg-info">
+            <span class="acc-row-left">
+              <span class="acc-svg-badge veg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span>Pure Veg &amp; Safety Guarantee</span>
+            </span>
+            <span class="acc-row-right">›</span>
+          </button>
+          <button type="button" class="acc-menu-row" id="row-more-accessibility">
+            <span class="acc-row-left">
+              <span class="acc-svg-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg></span>
+              <span>Accessibility</span>
+            </span>
+            <span class="acc-row-right"><span class="acc-row-count" id="acc-a11y-val">Standard</span> ›</span>
+          </button>
+          <button type="button" class="acc-menu-row" id="row-more-logout">
+            <span class="acc-row-left">
+              <span class="acc-svg-badge warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" x2="12" y1="2" y2="12"/></svg></span>
+              <span>Log out</span>
+            </span>
+            <span class="acc-row-right">›</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== SUB-VIEW: YOUR PROFILE SCREEN (Zomato-inspired) ==================== -->
+    <section class="view-section" id="view-profile">
+      <div class="profile-page-shell">
+        <div class="prof-top-bar">
+          <button type="button" class="prof-back-btn" id="btn-profile-back" aria-label="Back to Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          </button>
+          <h2 class="prof-page-title">Your Profile</h2>
+        </div>
+
+        <form class="prof-sheet-card" id="form-profile-page">
+          <div class="prof-avatar-stage">
+            <div class="prof-avatar-ring">
+              <div class="prof-avatar-lg" id="prof-avatar-circle">F</div>
+              <button type="button" class="prof-avatar-edit-badge" id="prof-avatar-edit-btn" title="Edit name &amp; profile">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="prof-fields-stack">
+            <div class="prof-field-box">
+              <label class="prof-floating-label" for="prof-input-name">Name</label>
+              <div class="prof-field-row">
+                <input type="text" id="prof-input-name" class="prof-input" placeholder="Enter your full name *" required />
+                <button type="button" class="prof-clear-btn" id="btn-clear-prof-name" aria-label="Clear name">×</button>
+              </div>
+            </div>
+
+            <div class="prof-field-box">
+              <label class="prof-floating-label" for="prof-input-phone">Mobile</label>
+              <div class="prof-field-row">
+                <input type="tel" id="prof-input-phone" class="prof-input" placeholder="e.g. 9876543210" />
+                <button type="button" class="prof-change-link" id="btn-focus-prof-phone">CHANGE</button>
+              </div>
+            </div>
+
+            <div class="prof-field-box">
+              <label class="prof-floating-label" for="prof-input-email">Email</label>
+              <div class="prof-field-row">
+                <input type="email" id="prof-input-email" class="prof-input" placeholder="Email (Optional)" />
+                <button type="button" class="prof-change-link" id="btn-focus-prof-email">CHANGE</button>
+              </div>
+            </div>
+
+            <div class="prof-field-box">
+              <label class="prof-floating-label" for="prof-input-dob">Date of birth</label>
+              <div class="prof-field-row">
+                <input type="date" id="prof-input-dob" class="prof-input" />
+              </div>
+            </div>
+
+            <div class="prof-field-box">
+              <label class="prof-floating-label" for="prof-input-gender">Gender</label>
+              <div class="prof-field-row">
+                <select id="prof-input-gender" class="prof-input">
+                  <option value="">Prefer not to say</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="prof-field-box">
+              <label class="prof-floating-label" for="prof-input-note">Default Table / Pickup Note</label>
+              <div class="prof-field-row">
+                <input type="text" id="prof-input-note" class="prof-input" placeholder="e.g. Gate 2 / Table 4" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="prof-submit-btn" id="btn-save-profile">Update profile</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar (Clean Vector SVG Icons) -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile Quick Navigation">
+    <button type="button" class="mbn-btn active" data-tab="menu">
+      <span class="mbn-svg" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      </span>
+      <span>Menu</span>
+    </button>
+    <button type="button" class="mbn-btn" data-service-jump="fast10">
+      <span class="mbn-svg" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </span>
+      <span>10-Min</span>
+    </button>
+    <button type="button" class="mbn-btn" data-tab="track">
+      <span class="mbn-svg" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      </span>
+      <span>Track</span>
+    </button>
+    <button type="button" class="mbn-btn" data-tab="orders">
+      <span class="mbn-svg" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+      </span>
+      <span>Reorder</span>
+    </button>
+    <button type="button" class="mbn-btn" data-tab="account">
+      <span class="mbn-svg" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+      </span>
+      <span>Account</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: Customize Frankie -->
+  <div class="modal-backdrop hidden" id="modal-customize">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="cust-modal-title">Customize Frankie</h3>
+        <button type="button" class="modal-close" data-close="modal-customize">×</button>
+      </div>
+      <form id="form-customize" class="modal-body">
+        <input type="hidden" id="mod-item-id" />
+        <div class="mod-item-hero">
+          <img id="mod-item-img" src="" alt="" />
+          <div>
+            <div class="mod-item-name" id="mod-item-name"></div>
+            <div class="mod-item-price" id="mod-item-price"></div>
+            <div class="mod-item-desc" id="mod-item-desc"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Spice Level</label>
+          <div class="spice-pills" id="mod-spice-pills">
+            <button type="button" class="spice-pill" data-spice="Mild">Mild</button>
+            <button type="button" class="spice-pill active" data-spice="Medium">Medium</button>
+            <button type="button" class="spice-pill" data-spice="Extra Spicy">Extra Spicy 🔥</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Quick Preferences</label>
+          <div class="pref-chips" id="mod-pref-chips">
+            <button type="button" class="pref-chip" data-pref="Extra Mint Chutney">+ Extra Mint Chutney</button>
+            <button type="button" class="pref-chip" data-pref="No Onion">No Onion</button>
+            <button type="button" class="pref-chip" data-pref="Less Butter">Less Butter</button>
+            <button type="button" class="pref-chip" data-pref="Extra Crispy">Extra Crispy</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="mod-custom-note">Cooking Instructions (Optional)</label>
+          <input type="text" id="mod-custom-note" class="checkout-input" placeholder="e.g. Cut into 2 pieces, pack chutney separately" />
+        </div>
+
+        <div class="mod-qty-footer">
+          <div class="stepper-pill">
+            <button type="button" class="stepper-btn" id="mod-qty-dec">−</button>
+            <span class="stepper-val" id="mod-qty-val">1</span>
+            <button type="button" class="stepper-btn" id="mod-qty-inc">+</button>
+          </div>
+          <button type="submit" class="btn-primary flex-1" id="mod-add-btn">Add to Cart</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Digital Token & Receipt -->
+  <div class="modal-backdrop hidden" id="modal-receipt">
+    <div class="modal-box modal-receipt-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="receipt-modal-title">Order Token #114</h3>
+        <button type="button" class="modal-close" data-close="modal-receipt">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="receipt-paper" id="receipt-paper"></div>
+        <div class="modal-footer receipt-actions">
+          <button type="button" class="btn-primary" id="btn-receipt-orders" style="width:100%;">View My Orders →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SHEET: App Settings Popup -->
+  <div class="modal-backdrop modal-sheet-backdrop hidden" id="modal-app-settings">
+    <div class="modal-sheet-wrap">
+      <button type="button" class="sheet-float-close" data-close="modal-app-settings" aria-label="Close App Settings">×</button>
+      <div class="modal-box modal-sheet-box">
+        <div class="sheet-head">
+          <h3 class="sheet-title">App Settings</h3>
+          <p class="sheet-subtitle">Order defaults, live tracker refresh &amp; app controls</p>
+        </div>
+        <div class="sheet-body">
+          <div class="acc-menu-card acc-settings-card" id="acc-settings-section" style="box-shadow:none;margin-top:0;">
+            <button type="button" class="acc-menu-row" id="row-set-ordertype">
+              <span class="acc-row-left">
+                <span class="acc-svg-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+                <span>Default Order Type</span>
+              </span>
+              <span class="acc-row-right"><span class="acc-row-count" id="set-ordertype-val">Takeaway</span> ›</span>
+            </button>
+            <button type="button" class="acc-menu-row" id="row-set-autorefresh">
+              <span class="acc-row-left">
+                <span class="acc-svg-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></span>
+                <span>Auto-Refresh Live Tracker (Live 3s)</span>
+              </span>
+              <span class="acc-row-right">
+                <span class="acc-switch-pill on" id="pill-set-autorefresh"><span class="acc-switch-knob"></span></span>
+              </span>
+            </button>
+            <button type="button" class="acc-menu-row" id="row-set-vibration">
+              <span class="acc-row-left">
+                <span class="acc-svg-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+                <span>Order Alerts &amp; Notifications</span>
+              </span>
+              <span class="acc-row-right">
+                <span class="acc-switch-pill on" id="pill-set-alerts"><span class="acc-switch-knob"></span></span>
+              </span>
+            </button>
+            <button type="button" class="acc-menu-row" id="row-acc-reset-prefs">
+              <span class="acc-row-left">
+                <span class="acc-svg-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></span>
+                <span>Reset Saved App Data &amp; Profile</span>
+              </span>
+              <span class="acc-row-right">›</span>
+            </button>
+          </div>
+          <button type="button" class="btn-sheet-primary" style="margin-top:14px;" data-close="modal-app-settings">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Kitchen Info & Pure Veg Assurance -->
+  <div class="modal-backdrop hidden" id="modal-help">
+    <div class="modal-box modal-receipt-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Frankie Station Kitchen Help</h3>
+        <button type="button" class="modal-close" data-close="modal-help">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-card-box">
+          <div class="help-pill-veg">100% Pure Veg &amp; Cheese Kitchen</div>
+          <p class="help-copy">All Frankies at Frankie Station are prepared fresh on a 100% Vegetarian tawa grill using spiced potato, malai paneer, eggless garlic mayo, and processed Amul-style cheese. No meat or egg items are prepared in this kitchen.</p>
+          <ul class="help-list">
+            <li><strong>Average Prep Time:</strong> 8–12 minutes per order</li>
+            <li><strong>Order Tracking:</strong> Watch steps 1 to 5 live on your Token Tracker</li>
+            <li><strong>Payment:</strong> Cash on Delivery, UPI (GPay, PhonePe, Razorpay, Others), or Card</li>
+          </ul>
+          <button type="button" class="btn-primary" style="width:100%;margin-top:8px;" data-close="modal-help">Got It</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Live Customer Location Picker -->
+  <div class="modal-backdrop hidden" id="modal-location">
+    <div class="modal-box modal-receipt-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Set Live Location</h3>
+        <button type="button" class="modal-close" data-close="modal-location">×</button>
+      </div>
+      <div class="modal-body">
+        <button type="button" class="btn-primary loc-gps-btn" id="btn-detect-gps">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+          <span id="btn-detect-gps-label">Use Current Live GPS Location</span>
+        </button>
+
+        <div class="loc-status-card hidden" id="loc-status-card">
+          <div class="loc-status-title" id="loc-status-title">Live GPS Active</div>
+          <div class="loc-status-coords" id="loc-status-coords"></div>
+        </div>
+
+        <form id="form-manual-location" class="loc-manual-form">
+          <label class="form-label" for="loc-manual-input">Or Enter Street / Area / Table Note</label>
+          <input type="text" id="loc-manual-input" class="checkout-input" placeholder="e.g. Maple Trade Ctr, Near Gate 2 / Table 5" />
+          <div class="loc-preset-row">
+            <button type="button" class="pref-chip js-loc-preset" data-loc="At Frankie Station Counter">At Stall Counter</button>
+            <button type="button" class="pref-chip js-loc-preset" data-loc="Dine-In Table">Dine-In Table</button>
+          </div>
+          <button type="submit" class="btn-outline" style="width:100%;margin-top:10px;">Save Location</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SHEET: Appearance (Warm Beige / Light / Dark / System) -->
+  <div class="modal-backdrop modal-sheet-backdrop hidden" id="modal-appearance">
+    <div class="modal-sheet-wrap">
+      <button type="button" class="sheet-float-close" data-close="modal-appearance" aria-label="Close Appearance">×</button>
+      <div class="modal-box modal-sheet-box">
+        <div class="sheet-head">
+          <h3 class="sheet-title">Appearance</h3>
+        </div>
+        <div class="sheet-body">
+          <div class="appearance-radio-list" id="appearance-radio-list">
+            <button type="button" class="appearance-radio-row active" data-theme-opt="beige">
+              <span>Warm Beige (Signature)</span>
+              <span class="radio-ring"><span></span></span>
+            </button>
+            <button type="button" class="appearance-radio-row" data-theme-opt="light">
+              <span>Light theme</span>
+              <span class="radio-ring"><span></span></span>
+            </button>
+            <button type="button" class="appearance-radio-row" data-theme-opt="dark">
+              <span>Dark theme</span>
+              <span class="radio-ring"><span></span></span>
+            </button>
+            <button type="button" class="appearance-radio-row" data-theme-opt="system">
+              <span>Use device theme</span>
+              <span class="radio-ring"><span></span></span>
+            </button>
+          </div>
+          <button type="button" class="btn-sheet-primary" id="btn-save-appearance">Save preference</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SHEET: Manage Preferences & Payment Methods -->
+  <div class="modal-backdrop modal-sheet-backdrop hidden" id="modal-preferences">
+    <div class="modal-sheet-wrap">
+      <button type="button" class="sheet-float-close" data-close="modal-preferences" aria-label="Close Preferences">×</button>
+      <div class="modal-box modal-sheet-box">
+        <div class="sheet-head">
+          <h3 class="sheet-title">Ordering Preferences</h3>
+        </div>
+        <div class="sheet-body">
+          <div class="pref-group">
+            <div class="pref-group-label">Default Spice Level</div>
+            <div class="spice-pills" id="pref-spice-pills">
+              <button type="button" class="spice-pill js-pref-spice" data-spice="Mild">Mild</button>
+              <button type="button" class="spice-pill js-pref-spice active" data-spice="Medium">Medium</button>
+              <button type="button" class="spice-pill js-pref-spice" data-spice="Extra Spicy">Extra Spicy</button>
+            </div>
+          </div>
+          <div class="pref-group">
+            <div class="pref-group-label">Default Payment Method</div>
+            <div class="spice-pills" id="pref-payment-pills">
+              <button type="button" class="spice-pill js-pref-pay active" data-pay="Cash on Delivery">Cash on Delivery</button>
+              <button type="button" class="spice-pill js-pref-pay" data-pay="UPI (GPay)">UPI</button>
+              <button type="button" class="spice-pill js-pref-pay" data-pay="Card (Credit / Debit Card)">Card</button>
+            </div>
+          </div>
+          <div class="pref-group">
+            <div class="pref-group-label">Menu Dietary Filter (100% Vegetarian)</div>
+            <div class="spice-pills" id="pref-vc-pills">
+              <button type="button" class="spice-pill js-pref-vc active" data-vc="all">All Frankies</button>
+              <button type="button" class="spice-pill js-pref-vc" data-vc="veg">Veg Only</button>
+              <button type="button" class="spice-pill js-pref-vc" data-vc="cheese">Cheese &amp; Paneer</button>
+            </div>
+          </div>
+          <button type="button" class="btn-sheet-primary" data-close="modal-preferences">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SHEET: Send & View Feedback -->
+  <div class="modal-backdrop modal-sheet-backdrop hidden" id="modal-feedback">
+    <div class="modal-sheet-wrap">
+      <button type="button" class="sheet-float-close" data-close="modal-feedback" aria-label="Close Feedback">×</button>
+      <div class="modal-box modal-sheet-box">
+        <div class="sheet-head">
+          <h3 class="sheet-title" id="feedback-modal-title">Send Feedback</h3>
+        </div>
+        <div class="sheet-body">
+          <form id="form-feedback">
+            <div class="pref-group-label">How was your Frankie experience?</div>
+            <div class="fb-stars-row" id="fb-stars-row">
+              <button type="button" class="fb-star-btn active" data-star="1">★</button>
+              <button type="button" class="fb-star-btn active" data-star="2">★</button>
+              <button type="button" class="fb-star-btn active" data-star="3">★</button>
+              <button type="button" class="fb-star-btn active" data-star="4">★</button>
+              <button type="button" class="fb-star-btn active" data-star="5">★</button>
+            </div>
+            <textarea id="fb-comment-input" class="checkout-input fb-textarea" rows="3" placeholder="Tell us what you loved or what we can make better..."></textarea>
+            <button type="submit" class="btn-sheet-primary" style="margin-top:12px;">Submit Feedback</button>
+          </form>
+          <div id="fb-history-section" class="fb-history-section hidden">
+            <div class="pref-group-label" style="margin-top:14px;">Your Past Feedback</div>
+            <div id="fb-history-list" class="fb-history-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SHEET: About Frankie Station -->
+  <div class="modal-backdrop modal-sheet-backdrop hidden" id="modal-about">
+    <div class="modal-sheet-wrap">
+      <button type="button" class="sheet-float-close" data-close="modal-about" aria-label="Close About">×</button>
+      <div class="modal-box modal-sheet-box">
+        <div class="sheet-head">
+          <h3 class="sheet-title">About Frankie Station</h3>
+        </div>
+        <div class="sheet-body">
+          <div class="help-pill-veg">Version 1.0.0 • Pure Veg Kitchen</div>
+          <p class="help-copy">Frankie Station serves freshly roasted tawa-butter Pure Veg and Loaded Cheese Frankies with instant live kitchen token tracking.</p>
+          <ul class="help-list">
+            <li><strong>100% Pure Vegetarian:</strong> Zero meat, zero egg ingredients anywhere in our kitchen.</li>
+            <li><strong>Instant Ordering:</strong> Supports live Django sync and seamless offline mobile token backup.</li>
+          </ul>
+          <button type="button" class="btn-sheet-primary" data-close="modal-about">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SHEET: Accessibility Settings -->
+  <div class="modal-backdrop modal-sheet-backdrop hidden" id="modal-accessibility">
+    <div class="modal-sheet-wrap">
+      <button type="button" class="sheet-float-close" data-close="modal-accessibility" aria-label="Close Accessibility">×</button>
+      <div class="modal-box modal-sheet-box">
+        <div class="sheet-head">
+          <h3 class="sheet-title">Accessibility</h3>
+        </div>
+        <div class="sheet-body">
+          <div class="acc-menu-card" style="box-shadow:none;">
+            <button type="button" class="acc-menu-row" id="row-a11y-largetext">
+              <span class="acc-row-left"><span>Larger Comfortable Text</span></span>
+              <span class="acc-row-right"><span class="acc-switch-pill" id="pill-a11y-largetext"><span class="acc-switch-knob"></span></span></span>
+            </button>
+            <button type="button" class="acc-menu-row" id="row-a11y-reducedmotion">
+              <span class="acc-row-left"><span>Reduce Motion &amp; Animations</span></span>
+              <span class="acc-row-right"><span class="acc-switch-pill" id="pill-a11y-reducedmotion"><span class="acc-switch-knob"></span></span></span>
+            </button>
+          </div>
+          <button type="button" class="btn-sheet-primary" style="margin-top:14px;" data-close="modal-accessibility">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toast-container"></div>
+  
+  
+  
+  
+  <script id="firebase-web-config" type="application/json">{"apiKey": "AIzaSyAQlgvThKusz8YSGLIdMndrfvSPsnXgcY8", "authDomain": "frankie-station-dc4a1.firebaseapp.com", "projectId": "frankie-station-dc4a1", "storageBucket": "frankie-station-dc4a1.firebasestorage.app", "messagingSenderId": "52486587085", "appId": "1:52486587085:web:40f9a3942bdd4ff9629f84"}</script>
+  <script id="firebase-configured" type="application/json">true</script>
+  <script id="payment-config" type="application/json">{"shopUpiId": "vihanpatel1705@oksbi", "shopUpiName": "Frankie Station", "razorpayKeyId": ""}</script>
+  <script src="js/cloud_bridge.js"></script>
+  <script src="js/android_offline_api.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>

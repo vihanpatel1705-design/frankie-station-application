@@ -1,0 +1,31 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+.env
+.venv/
+venv/
+staticfiles/
+media/
+secrets/
+firebase-service-account.json
+netlify_site/
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.jks
+*.keystore
+*.apk
+*.aab
+*.ap_
+*.idsig
+.idea/
+*.iml
+
+# OS / Logs
+.DS_Store
+Thumbs.db
+*.log

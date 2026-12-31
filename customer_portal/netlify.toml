@@ -1,0 +1,28 @@
+[build]
+  command = "python3 netlify_build.py"
+  publish = "netlify_site"
+
+[[redirects]]
+  from = "/login"
+  to = "/login.html"
+  status = 200
+
+[[redirects]]
+  from = "/login/"
+  to = "/login.html"
+  status = 200
+
+[[redirects]]
+  from = "/signup"
+  to = "/signup.html"
+  status = 200
+
+[[redirects]]
+  from = "/signup/"
+  to = "/signup.html"
+  status = 200
+
+[[redirects]]
+  from = "/orders/*/track/"
+  to = "/index.html"
+  status = 200
