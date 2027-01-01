@@ -72,6 +72,7 @@ html[data-theme='dark'] {
   --amber-text: #fcd34d;
   --rose-bg: #3b1721;
   --orange: #fb923c;
+  --orange-hover: #fdba74;
   --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.36);
   --shadow-modal: 0 22px 50px rgba(0, 0, 0, 0.65);
 }
@@ -4037,6 +4038,11 @@ html[data-theme='dark'] .cancelled-tracker-banner {
   z-index: 120;
 }
 
+html[data-theme='dark'] .modal-backdrop {
+  background: rgba(8, 6, 5, 0.74);
+  backdrop-filter: blur(2px);
+}
+
 .modal-box {
   width: 100%;
   max-width: 440px;
@@ -6271,16 +6277,29 @@ html[data-theme='dark'] .fb-sync-pill.is-synced {
 }
 
 .pay-laptop-qr-card {
-  padding: 16px;
+  padding: 13px 16px;
   border-radius: 16px;
-  border: 1px solid var(--border-color);
-  background: #ffffff;
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--orange-border);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
 }
 
 html[data-theme='dark'] .pay-laptop-qr-card {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.12);
+  background: var(--bg-card);
+  border-color: var(--orange-border);
+}
+
+.pay-app-tile.is-selected-qr,
+.pay-other-upi-btn.is-selected-qr {
+  border-color: var(--orange-bright);
+  box-shadow: 0 0 0 1px var(--orange-bright);
+  background: var(--orange-soft);
+}
+
+html[data-theme='dark'] .pay-app-tile.is-selected-qr,
+html[data-theme='dark'] .pay-other-upi-btn.is-selected-qr {
+  border-color: var(--orange-bright);
+  background: rgba(234, 88, 12, 0.14);
 }
 
 .pay-laptop-qr-top {
@@ -6288,7 +6307,7 @@ html[data-theme='dark'] .pay-laptop-qr-card {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .pay-laptop-qr-badge {
@@ -6326,10 +6345,10 @@ html[data-theme='dark'] .pay-laptop-qr-card {
 }
 
 .pay-laptop-qr-svg {
-  width: 142px;
-  height: 142px;
+  width: 114px;
+  height: 114px;
   padding: 6px;
-  border-radius: 14px;
+  border-radius: 13px;
   background: #ffffff;
   border: 1.5px solid var(--border-color);
   display: flex;
@@ -6337,6 +6356,40 @@ html[data-theme='dark'] .pay-laptop-qr-card {
   justify-content: center;
   flex-shrink: 0;
   cursor: pointer;
+}
+
+@media (min-width: 681px) {
+  .pay-page-shell {
+    padding: 20px 28px 24px;
+    min-height: auto;
+  }
+
+  .pay-page-topbar {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+
+  .pay-order-summary-strip {
+    padding: 13px 18px;
+    margin-bottom: 16px;
+  }
+
+  #pay-step-online {
+    gap: 12px;
+  }
+
+  #pay-step-online .pay-online-apps-grid {
+    gap: 12px;
+  }
+
+  #pay-step-online .pay-app-tile {
+    min-height: 68px;
+    padding: 12px 16px;
+  }
+
+  #pay-step-online .pay-other-upi-btn {
+    padding: 12px 16px;
+  }
 }
 
 .pay-laptop-qr-svg svg {
@@ -6402,7 +6455,7 @@ html[data-theme='dark'] .pay-laptop-qr-card {
 }
 
 .modal-cust-qr-box {
-  max-width: 400px;
+  max-width: 390px;
 }
 
 .cust-qr-modal-sub {
@@ -6420,16 +6473,21 @@ html[data-theme='dark'] .pay-laptop-qr-card {
 }
 
 .cust-qr-modal-amt {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 800;
   color: var(--orange-hover);
+}
+
+html[data-theme='dark'] .cust-qr-modal-amt,
+html[data-theme='dark'] .pay-laptop-qr-amt {
+  color: #fb923c;
 }
 
 .cust-qr-modal-svg-wrap {
   width: 240px;
   height: 240px;
-  padding: 10px;
-  border-radius: 16px;
+  padding: 12px;
+  border-radius: 18px;
   background: #ffffff;
   border: 1.5px solid var(--border-color);
   box-shadow: var(--shadow-sm);

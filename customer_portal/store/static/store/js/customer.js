@@ -547,6 +547,9 @@
 
     wrapEl.classList.remove('hidden');
     const appKey = ONLINE_APP_META[payCheckoutState.onlineApp] ? payCheckoutState.onlineApp : 'gpay';
+    document.querySelectorAll('#view-payment [data-online-app]').forEach((tile) => {
+      tile.classList.toggle('is-selected-qr', tile.dataset.onlineApp === appKey);
+    });
     const meta = ONLINE_APP_META[appKey];
     const appShort = meta.shortName || meta.label;
     const totals = getCheckoutCartTotals();
@@ -616,8 +619,8 @@
     const hintEl = document.getElementById('cust-qr-modal-hint');
     const confirmBtn = document.getElementById('btn-cust-qr-confirm');
 
-    if (titleEl) titleEl.textContent = `Scan & Pay via ${appShort}`;
-    if (subEl) subEl.textContent = `${upiData.shopName} • Token #${nextToken}`;
+    if (titleEl) titleEl.textContent = 'Scan & Pay via UPI';
+    if (subEl) subEl.textContent = `${upiData.shopName} • ${appShort} • Token #${nextToken}`;
     if (amtEl) amtEl.textContent = `Pay ₹${totals.total}`;
 
     if (!upiData.hasRealUpi || !window.FrankiePosQr) {
