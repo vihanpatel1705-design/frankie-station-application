@@ -1,4 +1,4 @@
-const CACHE_NAME = 'frankie-station-v38';
+const CACHE_NAME = 'frankie-station-v39';
 const PRECACHE_URLS = [
   '/images/icon-192.png',
   '/manifest.webmanifest',
