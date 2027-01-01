@@ -392,12 +392,24 @@
   const payCheckoutState = {
     step: 'main', // 'main' | 'online' | 'upi' | 'gateway'
     onlineApp: 'gpay',
+    inlineQrAppLabel: 'UPI (QR Scan)',
     gwMode: 'razorpay',
     awaitingNativeUpi: false,
     awaitingNativeMethod: 'UPI (Google Pay)',
     submitting: false,
     pendingOrderPayload: null,
   };
+
+  function isMobileOrNativeAppDevice() {
+    const hasNativeBridge = Boolean(
+      window.FrankieAndroidBridge &&
+      typeof window.FrankieAndroidBridge.launchUpiPayment === 'function'
+    );
+    if (hasNativeBridge) return true;
+    return /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(
+      navigator.userAgent || ''
+    );
+  }
 
   const ONLINE_APP_META = {
     gpay: { label: 'Google Pay UPI', shortName: 'Google Pay', methodLabel: 'UPI (Google Pay)', schemePrefix: 'tez://upi/pay', androidPkg: 'com.google.android.apps.nbu.paisa.user', badge: 'G', badgeCls: 'is-gpay' },
@@ -520,6 +532,113 @@
         titleEl.textContent = 'Choose Payment Method';
       }
     }
+    if (step === 'online') {
+      renderLaptopOnlineQr();
+    }
+  }
+
+  function renderLaptopOnlineQr() {
+    const wrapEl = document.getElementById('pay-laptop-qr-wrap');
+    if (!wrapEl) return;
+    if (isMobileOrNativeAppDevice()) {
+      wrapEl.classList.add('hidden');
+      return;
+    }
+
+    wrapEl.classList.remove('hidden');
+    const appKey = ONLINE_APP_META[payCheckoutState.onlineApp] ? payCheckoutState.onlineApp : 'gpay';
+    const meta = ONLINE_APP_META[appKey];
+    const appShort = meta.shortName || meta.label;
+    const totals = getCheckoutCartTotals();
+    const nextToken = menuState.next_order_number || 114;
+    const upiData = buildUpiParams(totals.total, nextToken, '', appKey);
+
+    const badgeEl = document.getElementById('pay-laptop-qr-badge');
+    const expandBtn = document.getElementById('btn-cust-expand-upi-qr');
+    const svgBox = document.getElementById('pay-laptop-qr-svg');
+    const amtEl = document.getElementById('pay-laptop-qr-amt');
+    const payeeEl = document.getElementById('pay-laptop-qr-payee');
+    const hintEl = document.getElementById('pay-laptop-qr-hint');
+    const upiRow = document.getElementById('pay-laptop-upi-row');
+    const upiCode = document.getElementById('pay-laptop-upi-code');
+    const demoNote = document.getElementById('pay-laptop-qr-demo-note');
+    const confirmBtn = document.getElementById('btn-pay-laptop-qr-confirm');
+
+    if (badgeEl) badgeEl.textContent = `${appShort} • Scan & Pay`;
+    if (amtEl) amtEl.textContent = `Pay ₹${totals.total}`;
+    if (payeeEl) payeeEl.textContent = `To ${upiData.shopName} • Token #${nextToken}`;
+
+    if (!upiData.hasRealUpi || !window.FrankiePosQr) {
+      if (svgBox) svgBox.innerHTML = '<div class="pay-laptop-qr-missing">UPI Setup Needed</div>';
+      if (expandBtn) expandBtn.classList.add('hidden');
+      if (upiRow) upiRow.classList.add('hidden');
+      if (hintEl) hintEl.textContent = 'Add SHOP_UPI_ID in .env to enable scannable QR code on laptop.';
+      if (demoNote) {
+        demoNote.classList.remove('hidden');
+        demoNote.innerHTML = '<strong>UPI Setup Needed:</strong> Add your real merchant <code>SHOP_UPI_ID</code> in <code>.env</code> and rebuild so customers on laptop can scan the live QR code.';
+      }
+      if (confirmBtn) confirmBtn.textContent = 'Test Order via UPI QR (Demo) →';
+      return;
+    }
+
+    if (demoNote) demoNote.classList.add('hidden');
+    if (expandBtn) expandBtn.classList.remove('hidden');
+    if (svgBox) svgBox.innerHTML = window.FrankiePosQr.renderSvg(upiData.standardUpiUri, 132);
+    if (hintEl) hintEl.textContent = 'Scan with Google Pay, PhonePe, Paytm, or BHIM on your phone.';
+    if (upiRow && upiCode) {
+      upiRow.classList.remove('hidden');
+      upiCode.textContent = upiData.shopId;
+    }
+    if (confirmBtn) {
+      confirmBtn.textContent = `I've Paid ₹${totals.total} — Confirm & Get Token →`;
+    }
+  }
+
+  function openCustQrPopupModal(appKey) {
+    if (isMobileOrNativeAppDevice()) return false;
+    const chosenKey = ONLINE_APP_META[appKey] ? appKey : (payCheckoutState.onlineApp || 'gpay');
+    payCheckoutState.onlineApp = chosenKey;
+    const meta = ONLINE_APP_META[chosenKey];
+    payCheckoutState.inlineQrAppLabel = meta.methodLabel || 'UPI (QR Scan)';
+    renderLaptopOnlineQr();
+
+    const appShort = meta.shortName || meta.label;
+    const totals = getCheckoutCartTotals();
+    const nextToken = menuState.next_order_number || 114;
+    const upiData = buildUpiParams(totals.total, nextToken, '', chosenKey);
+
+    const titleEl = document.getElementById('cust-qr-modal-title');
+    const subEl = document.getElementById('cust-qr-modal-sub');
+    const amtEl = document.getElementById('cust-qr-modal-amt');
+    const svgWrap = document.getElementById('cust-qr-modal-svg');
+    const upiRow = document.getElementById('cust-qr-modal-upi-row');
+    const upiCode = document.getElementById('cust-qr-modal-upi-id');
+    const hintEl = document.getElementById('cust-qr-modal-hint');
+    const confirmBtn = document.getElementById('btn-cust-qr-confirm');
+
+    if (titleEl) titleEl.textContent = `Scan & Pay via ${appShort}`;
+    if (subEl) subEl.textContent = `${upiData.shopName} • Token #${nextToken}`;
+    if (amtEl) amtEl.textContent = `Pay ₹${totals.total}`;
+
+    if (!upiData.hasRealUpi || !window.FrankiePosQr) {
+      if (svgWrap) svgWrap.innerHTML = '<div class="pay-laptop-qr-missing">Set SHOP_UPI_ID in .env to show live QR</div>';
+      if (upiRow) upiRow.classList.add('hidden');
+      if (hintEl) hintEl.textContent = 'Merchant UPI ID is not configured yet.';
+      if (confirmBtn) confirmBtn.textContent = `Test Order via ${appShort} (Demo) →`;
+    } else {
+      if (svgWrap) svgWrap.innerHTML = window.FrankiePosQr.renderSvg(upiData.standardUpiUri, 220);
+      if (upiRow && upiCode) {
+        upiRow.classList.remove('hidden');
+        upiCode.textContent = upiData.shopId;
+      }
+      if (hintEl) {
+        hintEl.textContent = `Open ${appShort} (or any UPI app) on your phone, scan this QR code, pay ₹${totals.total}, then click confirm below.`;
+      }
+      if (confirmBtn) confirmBtn.textContent = `I've Paid ₹${totals.total} — Confirm & Get Token →`;
+    }
+
+    openModal('modal-cust-upi-qr');
+    return true;
   }
 
   function renderUpiProcessStep(appKey, options = {}) {
@@ -534,6 +653,7 @@
     const pillEl = document.getElementById('pay-upi-selected-app-pill');
     const modeTagEl = document.getElementById('pay-upi-mode-tag');
     const badgeEl = document.getElementById('pay-upi-direct-badge');
+    const qrBoxEl = document.getElementById('pay-upi-direct-qr');
     const statusEl = document.getElementById('pay-upi-intent-status');
     const amtEl = document.getElementById('pay-upi-qr-amt');
     const payeeEl = document.getElementById('pay-upi-qr-payee');
@@ -548,15 +668,26 @@
       typeof window.FrankieAndroidBridge.launchUpiPayment === 'function'
     );
     const isAndroidWeb = /Android/i.test(navigator.userAgent || '') && !hasNativeBridge;
-    const isMobileWeb = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') && !hasNativeBridge;
+    const isMobileWeb = isMobileOrNativeAppDevice() && !hasNativeBridge;
+    const isDesktopLaptop = !isMobileOrNativeAppDevice();
 
     if (pillEl) pillEl.textContent = meta.label || appShort;
     if (badgeEl) {
       badgeEl.textContent = meta.badge || '₹';
       badgeEl.className = `pay-upi-direct-badge ${meta.badgeCls || 'is-other'}`;
+      badgeEl.classList.toggle('hidden', isDesktopLaptop && upiData.hasRealUpi && Boolean(window.FrankiePosQr));
+    }
+    if (qrBoxEl) {
+      if (isDesktopLaptop && upiData.hasRealUpi && window.FrankiePosQr) {
+        qrBoxEl.classList.remove('hidden');
+        qrBoxEl.innerHTML = window.FrankiePosQr.renderSvg(upiData.standardUpiUri, 150);
+      } else {
+        qrBoxEl.classList.add('hidden');
+        qrBoxEl.innerHTML = '';
+      }
     }
     if (modeTagEl) {
-      modeTagEl.textContent = upiData.hasRealUpi ? 'Direct UPI Intent' : 'Setup Needed';
+      modeTagEl.textContent = !upiData.hasRealUpi ? 'Setup Needed' : (isDesktopLaptop ? 'Scan & Pay QR' : 'Direct UPI Intent');
       modeTagEl.classList.toggle('is-demo', !upiData.hasRealUpi);
     }
     if (amtEl) amtEl.textContent = `Pay ₹${totals.total}`;
@@ -568,7 +699,7 @@
       } else if (hasNativeBridge || isMobileWeb) {
         statusEl.textContent = `Opening ${appShort} directly on your phone to enter your UPI PIN.`;
       } else {
-        statusEl.textContent = `Direct ${appShort} app launch runs on your Android phone (Chrome mobile or APK). Open this link on your phone to pay directly.`;
+        statusEl.textContent = `Scan this QR code with ${appShort} (or any UPI app) on your phone to pay.`;
       }
     }
 
@@ -581,10 +712,6 @@
         demoNoteEl.classList.remove('hidden');
         demoNoteEl.innerHTML =
           `<strong>Direct Phone UPI Setup Needed:</strong> Add your real merchant <code>SHOP_UPI_ID</code> in <code>.env</code> (e.g. <code>yourbusiness@okhdfcbank</code>) and deploy, so clicking <strong>${appShort}</strong> opens your UPI PIN screen directly on your phone (no QR code needed). You can still test the order flow below.`;
-      } else if (!hasNativeBridge && !isMobileWeb) {
-        demoNoteEl.classList.remove('hidden');
-        demoNoteEl.innerHTML =
-          `<strong>On Laptop Browser:</strong> Apps like <strong>${appShort}</strong> can only open natively on your mobile phone. Open <strong>https://frankie-station-dc4a1.web.app</strong> or the Android APK on your phone to jump straight into <strong>${appShort}</strong>.`;
       } else {
         demoNoteEl.classList.add('hidden');
       }
@@ -2393,6 +2520,7 @@
 
         myOrders = [data.order, ...(myOrders || []).filter((o) => o.order_number !== data.order.order_number)];
         renderAll();
+        closeModal('modal-cust-upi-qr');
         if (activeTab === 'payment' || activeTab === 'tray') {
           switchTab('track');
         }
@@ -2530,7 +2658,11 @@
 
     const onlineChoiceBtn = document.getElementById('btn-pay-choice-online');
     if (onlineChoiceBtn) {
-      onlineChoiceBtn.addEventListener('click', () => setPaymentModalStep('online'));
+      onlineChoiceBtn.addEventListener('click', () => {
+        payCheckoutState.onlineApp = 'gpay';
+        payCheckoutState.inlineQrAppLabel = 'UPI (QR Scan)';
+        setPaymentModalStep('online');
+      });
     }
 
     const cardsChoiceBtn = document.getElementById('btn-pay-choice-cards');
@@ -2540,31 +2672,77 @@
       });
     }
 
-    // Selecting Google Pay / Paytm / PhonePe / Razorpay / Other UPI directly proceeds to payment
+    // Mobile phone / Android APK: launch native UPI app directly (unchanged).
+    // Laptop / Desktop: pop up large Scan & Pay UPI QR code directly!
     document.querySelectorAll('#view-payment [data-online-app]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const appKey = btn.dataset.onlineApp;
         if (appKey === 'razorpay') {
           launchRazorpayCheckoutOrPreview('razorpay', btn);
+        } else if (!isMobileOrNativeAppDevice()) {
+          openCustQrPopupModal(appKey);
         } else {
           renderUpiProcessStep(appKey, { autoTriggerApp: true });
         }
       });
     });
 
-    const copyUpiBtn = document.getElementById('btn-pay-copy-upi');
-    if (copyUpiBtn) {
-      copyUpiBtn.addEventListener('click', async () => {
-        const upi = String(paymentConfig.shopUpiId || '').trim();
-        if (!upi) return;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(upi);
-            showToast(`Copied UPI ID: ${upi}`);
-          }
-        } catch {
-          showToast(`UPI ID: ${upi}`);
+    async function copyMerchantUpiId() {
+      const upi = String(paymentConfig.shopUpiId || '').trim();
+      if (!upi) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(upi);
+          showToast(`Copied UPI ID: ${upi}`);
+          return;
         }
+      } catch {
+        // Fallback toast below
+      }
+      showToast(`UPI ID: ${upi}`);
+    }
+
+    const copyUpiBtn = document.getElementById('btn-pay-copy-upi');
+    if (copyUpiBtn) copyUpiBtn.addEventListener('click', copyMerchantUpiId);
+    const copyLaptopUpiBtn = document.getElementById('btn-cust-copy-upi');
+    if (copyLaptopUpiBtn) copyLaptopUpiBtn.addEventListener('click', copyMerchantUpiId);
+    const copyModalUpiBtn = document.getElementById('btn-cust-modal-copy-upi');
+    if (copyModalUpiBtn) copyModalUpiBtn.addEventListener('click', copyMerchantUpiId);
+
+    const expandCustQrBtn = document.getElementById('btn-cust-expand-upi-qr');
+    const inlineCustQrSvg = document.getElementById('pay-laptop-qr-svg');
+    if (expandCustQrBtn) {
+      expandCustQrBtn.addEventListener('click', () => openCustQrPopupModal(payCheckoutState.onlineApp || 'gpay'));
+    }
+    if (inlineCustQrSvg) {
+      inlineCustQrSvg.addEventListener('click', () => openCustQrPopupModal(payCheckoutState.onlineApp || 'gpay'));
+      inlineCustQrSvg.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCustQrPopupModal(payCheckoutState.onlineApp || 'gpay');
+        }
+      });
+    }
+
+    const laptopQrConfirmBtn = document.getElementById('btn-pay-laptop-qr-confirm');
+    if (laptopQrConfirmBtn) {
+      laptopQrConfirmBtn.addEventListener('click', () => {
+        submitCustomerOrder(payCheckoutState.inlineQrAppLabel || 'UPI (QR Scan)', laptopQrConfirmBtn);
+      });
+    }
+
+    const modalQrConfirmBtn = document.getElementById('btn-cust-qr-confirm');
+    if (modalQrConfirmBtn) {
+      modalQrConfirmBtn.addEventListener('click', () => {
+        const meta = ONLINE_APP_META[payCheckoutState.onlineApp] || ONLINE_APP_META.gpay;
+        submitCustomerOrder(meta.methodLabel || 'UPI (QR Scan)', modalQrConfirmBtn);
+      });
+    }
+
+    const custQrModalBackdrop = document.getElementById('modal-cust-upi-qr');
+    if (custQrModalBackdrop) {
+      custQrModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === custQrModalBackdrop) closeModal('modal-cust-upi-qr');
       });
     }
 

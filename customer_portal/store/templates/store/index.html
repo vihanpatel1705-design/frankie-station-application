@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{% static 'store/css/customer.css' %}?v=20261230i" />
+  <link rel="stylesheet" href="{% static 'store/css/customer.css' %}?v=20270101a" />
 </head>
 <body>
   <!-- Slim Top Sync / Navigation Progress Loader -->
@@ -575,6 +575,30 @@
               <span>Other UPI Apps (BHIM, Amazon Pay, Bank UPI)</span>
               <span>→</span>
             </button>
+
+            <!-- Laptop/Desktop Only: Direct Scan & Pay UPI QR Card (stays hidden on Mobile & APK) -->
+            <div class="pay-laptop-qr-wrap hidden" id="pay-laptop-qr-wrap">
+              <div class="pay-laptop-qr-card" id="pay-laptop-qr-card">
+                <div class="pay-laptop-qr-top">
+                  <span class="pay-laptop-qr-badge" id="pay-laptop-qr-badge">Scan &amp; Pay • Google Pay / Any UPI</span>
+                  <button type="button" class="pay-qr-expand-btn" id="btn-cust-expand-upi-qr">Expand ⤢</button>
+                </div>
+                <div class="pay-laptop-qr-body">
+                  <div class="pay-laptop-qr-svg" id="pay-laptop-qr-svg" role="button" tabindex="0" title="Click to enlarge QR code"></div>
+                  <div class="pay-laptop-qr-meta">
+                    <div class="pay-laptop-qr-amt" id="pay-laptop-qr-amt">Pay ₹0</div>
+                    <div class="pay-laptop-qr-payee" id="pay-laptop-qr-payee">To Frankie Station</div>
+                    <div class="pay-laptop-qr-hint" id="pay-laptop-qr-hint">Scan with Google Pay, PhonePe, Paytm, or BHIM on your phone.</div>
+                    <div class="pay-upi-id-row hidden" id="pay-laptop-upi-row">
+                      <code id="pay-laptop-upi-code"></code>
+                      <button type="button" class="pay-copy-upi-btn" id="btn-cust-copy-upi">Copy</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pay-config-notice hidden" id="pay-laptop-qr-demo-note"></div>
+              <button type="button" class="btn-primary pay-confirm-btn" id="btn-pay-laptop-qr-confirm">I've Paid — Confirm Order &amp; Get Token →</button>
+            </div>
           </div>
 
           <!-- Step 3: Direct UPI App Launch -->
@@ -585,6 +609,7 @@
             </div>
             <div class="pay-upi-direct-card" id="pay-upi-direct-card">
               <div class="pay-upi-direct-badge" id="pay-upi-direct-badge">G</div>
+              <div class="pay-upi-direct-qr hidden" id="pay-upi-direct-qr"></div>
               <div class="pay-upi-direct-meta">
                 <div class="pay-upi-direct-amt" id="pay-upi-qr-amt">Pay ₹0</div>
                 <div class="pay-upi-direct-payee" id="pay-upi-qr-payee">To Frankie Station</div>
@@ -1295,6 +1320,32 @@
     </div>
   </div>
 
+  <!-- MODAL: Laptop UPI QR Scan & Pay Popup -->
+  <div class="modal-backdrop hidden" id="modal-cust-upi-qr">
+    <div class="modal-box modal-sm modal-cust-qr-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="cust-qr-modal-title">Scan &amp; Pay via UPI</h3>
+          <div class="cust-qr-modal-sub" id="cust-qr-modal-sub">Frankie Station Official UPI QR</div>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-cust-upi-qr" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body cust-qr-modal-body">
+        <div class="cust-qr-modal-amt" id="cust-qr-modal-amt">Pay ₹0</div>
+        <div class="cust-qr-modal-svg-wrap" id="cust-qr-modal-svg"></div>
+        <div class="cust-qr-modal-upi-row hidden" id="cust-qr-modal-upi-row">
+          <code class="cust-qr-modal-upi-pill" id="cust-qr-modal-upi-id"></code>
+          <button type="button" class="pay-copy-upi-btn" id="btn-cust-modal-copy-upi">Copy</button>
+        </div>
+        <div class="cust-qr-modal-hint" id="cust-qr-modal-hint">Scan this QR code with Google Pay, PhonePe, Paytm, or any UPI app on your phone, then click below to get your Token.</div>
+        <div class="cust-qr-modal-actions">
+          <button type="button" class="btn-primary pay-confirm-btn" id="btn-cust-qr-confirm">I've Paid — Confirm &amp; Get Token →</button>
+          <button type="button" class="btn-outline" data-close="modal-cust-upi-qr">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Stack -->
   <div class="toast-container" id="toast-container"></div>
 
@@ -1306,7 +1357,8 @@
   {{ firebase_web_config|json_script:"firebase-web-config" }}
   {{ firebase_configured|json_script:"firebase-configured" }}
   {{ payment_config|json_script:"payment-config" }}
-  <script type="module" src="{% static 'store/js/firebase_auth.js' %}?v=20261223e"></script>
-  <script src="{% static 'store/js/customer.js' %}?v=20261230i"></script>
+  <script type="module" src="{% static 'store/js/firebase_auth.js' %}?v=20270101a"></script>
+  <script src="{% static 'store/js/upi_qr.js' %}?v=20270101a"></script>
+  <script src="{% static 'store/js/customer.js' %}?v=20270101a"></script>
 </body>
 </html>

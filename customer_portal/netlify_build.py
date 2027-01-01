@@ -59,6 +59,7 @@ def build_netlify_site():
     (OUT_DIR / 'images').mkdir(parents=True, exist_ok=True)
 
     shutil.copy2(STORE_DIR / 'static' / 'store' / 'css' / 'customer.css', OUT_DIR / 'css' / 'customer.css')
+    shutil.copy2(STORE_DIR / 'static' / 'store' / 'js' / 'upi_qr.js', OUT_DIR / 'js' / 'upi_qr.js')
     shutil.copy2(STORE_DIR / 'static' / 'store' / 'js' / 'customer.js', OUT_DIR / 'js' / 'customer.js')
     shutil.copy2(NETLIFY_SRC / 'cloud_bridge.js', OUT_DIR / 'js' / 'cloud_bridge.js')
     shutil.copy2(NETLIFY_SRC / 'netlify_api.js', OUT_DIR / 'js' / 'netlify_api.js')
@@ -67,6 +68,7 @@ def build_netlify_site():
     h = hashlib.sha256()
     for built_asset in (
         OUT_DIR / 'css' / 'customer.css',
+        OUT_DIR / 'js' / 'upi_qr.js',
         OUT_DIR / 'js' / 'customer.js',
         OUT_DIR / 'js' / 'cloud_bridge.js',
         OUT_DIR / 'js' / 'netlify_api.js',
@@ -136,6 +138,10 @@ def build_netlify_site():
     idx = idx.replace(
         '/css/customer.css',
         f'/css/customer.css?v={asset_ver}',
+    )
+    idx = idx.replace(
+        '/js/upi_qr.js',
+        f'/js/upi_qr.js?v={asset_ver}',
     )
     idx = idx.replace(
         '<script src="/js/customer.js"></script>',

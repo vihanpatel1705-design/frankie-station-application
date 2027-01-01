@@ -859,3 +859,30 @@ class PosSqliteSourceColumnSyncTests(TestCase):
         bridge_src = bridge_path.read_text(encoding='utf-8')
         self.assertIn('/api/feedback/', bridge_src)
         self.assertIn('/customer_feedback?documentId=', bridge_src)
+
+    def test_laptop_online_payments_and_upi_app_qr_popup_preserve_mobile(self):
+        from pathlib import Path
+
+        seed_customer_store(force=True)
+        client, _ = _create_customer_client(
+            uid='uid-cust-laptop-qr',
+            email='laptopqr@example.com',
+            full_name='Karan Shah',
+        )
+        res = client.get('/')
+        self.assertEqual(res.status_code, 200)
+        html = res.content.decode('utf-8')
+        self.assertIn('upi_qr.js', html)
+        self.assertIn('id="pay-laptop-qr-wrap"', html)
+        self.assertIn('id="pay-laptop-qr-svg"', html)
+        self.assertIn('id="btn-pay-laptop-qr-confirm"', html)
+        self.assertIn('id="modal-cust-upi-qr"', html)
+        self.assertIn('id="cust-qr-modal-svg"', html)
+        self.assertIn('id="btn-cust-qr-confirm"', html)
+
+        js_src = (Path(__file__).resolve().parent / 'static' / 'store' / 'js' / 'customer.js').read_text(encoding='utf-8')
+        self.assertIn('function isMobileOrNativeAppDevice()', js_src)
+        self.assertIn('function renderLaptopOnlineQr()', js_src)
+        self.assertIn('function openCustQrPopupModal(appKey)', js_src)
+        self.assertIn('openCustQrPopupModal(appKey)', js_src)
+        self.assertIn('FrankieAndroidBridge.launchUpiPayment', js_src)
