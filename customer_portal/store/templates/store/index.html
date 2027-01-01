@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{% static 'store/css/customer.css' %}?v=20270101d" />
+  <link rel="stylesheet" href="{% static 'store/css/customer.css' %}?v=20270101e" />
 </head>
 <body>
   <!-- Slim Top Sync / Navigation Progress Loader -->
@@ -191,31 +191,15 @@
               </span>
             </div>
 
-            <!-- Pure Veg Filter Pill (No Cheese Split) -->
+            <!-- Static Pure Veg Kitchen Badge (Green Veg Dot, No Toggle Button) -->
             <div
-              class="vc-switch-card vc-veg-only-card"
+              class="vc-switch-card vc-pureveg-pill"
               id="veg-cheese-switch"
               data-mode="all"
-              role="group"
-              aria-label="100% Pure Veg Menu Filter"
+              aria-label="100% Pure Veg Kitchen"
             >
-              <div class="vc-labels-row vc-labels-veg-only">
-                <button type="button" class="vc-label-btn" data-vc="veg" title="Toggle Classic Pure Veg filter">
-                  <span class="veg-dot-xs"></span>PURE VEG
-                </button>
-              </div>
-              <button
-                type="button"
-                class="vc-track-btn"
-                id="btn-vc-cycle"
-                aria-label="Toggle Pure Veg filter"
-                title="Click to switch All / Pure Veg"
-              >
-                <span class="vc-track">
-                  <span class="vc-thumb"></span>
-                </span>
-                <span class="vc-mode-caption" id="vc-mode-caption">ALL</span>
-              </button>
+              <span class="veg-symbol" aria-hidden="true"><span></span></span>
+              <span class="pureveg-pill-text">Pure Veg</span>
             </div>
           </div>
 
@@ -402,16 +386,42 @@
               <h2 class="menu-section-title" id="menu-heading">All Pure Veg Menu Items</h2>
               <div class="menu-results-sub" id="menu-results-summary">Showing freshly prepared Frankies, Jain, Quesadillas, Fries &amp; Burgers</div>
             </div>
-            <div class="menu-cat-select-wrap">
-              <select id="menu-category-select" class="menu-cat-select" aria-label="Filter Full Menu Category">
-                <option value="all">Full Menu: All</option>
-                <option value="frankies">Frankie</option>
-                <option value="jain">Jain Frankie</option>
-                <option value="fries">Fries</option>
-                <option value="burgers">Burger</option>
-                <option value="quesadillas">Quesadillas</option>
-                <option value="special">Special</option>
-              </select>
+            <div class="menu-cat-picker" id="menu-cat-picker">
+              <button type="button" class="menu-cat-btn" id="btn-menu-cat-picker" aria-haspopup="true" aria-expanded="false">
+                <span id="menu-cat-picker-label">Full Menu: All</span>
+                <span class="mc-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="menu-cat-popup hidden" id="menu-cat-popup" role="menu" aria-label="Choose Full Menu Category">
+                <div class="mc-pop-head">Select Category</div>
+                <button type="button" class="mc-pop-item active" data-fm-cat="all" role="menuitem">
+                  <span>All Full Menu</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+                <button type="button" class="mc-pop-item" data-fm-cat="frankies" role="menuitem">
+                  <span>Frankie</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+                <button type="button" class="mc-pop-item" data-fm-cat="jain" role="menuitem">
+                  <span>Jain Frankie</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+                <button type="button" class="mc-pop-item" data-fm-cat="fries" role="menuitem">
+                  <span>Fries</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+                <button type="button" class="mc-pop-item" data-fm-cat="burgers" role="menuitem">
+                  <span>Burger</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+                <button type="button" class="mc-pop-item" data-fm-cat="quesadillas" role="menuitem">
+                  <span>Quesadillas</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+                <button type="button" class="mc-pop-item" data-fm-cat="special" role="menuitem">
+                  <span>Special</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+              </div>
             </div>
           </div>
           <div class="menu-grid" id="menu-grid"></div>
@@ -1422,8 +1432,8 @@
   {{ firebase_web_config|json_script:"firebase-web-config" }}
   {{ firebase_configured|json_script:"firebase-configured" }}
   {{ payment_config|json_script:"payment-config" }}
-  <script type="module" src="{% static 'store/js/firebase_auth.js' %}?v=20270101d"></script>
-  <script src="{% static 'store/js/upi_qr.js' %}?v=20270101d"></script>
-  <script src="{% static 'store/js/customer.js' %}?v=20270101d"></script>
+  <script type="module" src="{% static 'store/js/firebase_auth.js' %}?v=20270101e"></script>
+  <script src="{% static 'store/js/upi_qr.js' %}?v=20270101e"></script>
+  <script src="{% static 'store/js/customer.js' %}?v=20270101e"></script>
 </body>
 </html>

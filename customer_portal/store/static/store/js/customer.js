@@ -1200,7 +1200,7 @@
   }
 
   /* ==================== PURE VEG FILTER & FULL MENU DROPDOWN ==================== */
-  const FULL_MENU_CAT_LABELS = {
+  const FILTER_DISPLAY_LABELS = {
     all: 'Full Menu',
     frankies: 'Frankie',
     jain: 'Jain Frankie',
@@ -1208,6 +1208,10 @@
     burgers: 'Burger',
     quesadillas: 'Quesadillas',
     special: 'Special',
+    under99: 'Under ₹99',
+    cheese: 'Cheese',
+    fast10: '10-Min',
+    favorites: 'Saved',
   };
 
   function toggleFullMenuDropdown(forceState) {
@@ -1219,31 +1223,57 @@
     if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
   }
 
-  function selectFullMenuCategory(filterKey, { scrollToSection = false } = {}) {
+  function toggleMenuCatPopup(forceState) {
+    const pop = document.getElementById('menu-cat-popup');
+    const btn = document.getElementById('btn-menu-cat-picker');
+    if (!pop) return;
+    const shouldOpen = forceState === undefined ? pop.classList.contains('hidden') : Boolean(forceState);
+    pop.classList.toggle('hidden', !shouldOpen);
+    if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+  }
+
+  function scrollDownToMenuGrid() {
+    const headEl = document.querySelector('.menu-section-head');
+    if (!headEl) return;
+    const hdr = document.querySelector('.site-header');
+    const offset = (hdr ? hdr.getBoundingClientRect().height : 58) + 8;
+    const targetY = Math.max(0, headEl.getBoundingClientRect().top + window.scrollY - offset);
+    window.scrollTo({
+      top: targetY,
+      behavior: ui.settings && ui.settings.reducedMotion ? 'auto' : 'smooth',
+    });
+  }
+
+  function syncCategoryLabelsUI(filterKey) {
     const key = filterKey || 'all';
-    const isDropKey = Object.prototype.hasOwnProperty.call(FULL_MENU_CAT_LABELS, key);
+    const label = FILTER_DISPLAY_LABELS[key] || 'Full Menu';
     document.querySelectorAll('#full-menu-dropdown .fm-drop-item').forEach((item) => {
-      item.classList.toggle('active', item.dataset.fmCat === (isDropKey ? key : 'all'));
+      item.classList.toggle('active', item.dataset.fmCat === key);
+    });
+    document.querySelectorAll('#menu-cat-popup .mc-pop-item').forEach((item) => {
+      item.classList.toggle('active', item.dataset.fmCat === key);
     });
     const svcLbl = document.getElementById('service-menu-label');
     if (svcLbl) {
-      svcLbl.textContent = isDropKey ? FULL_MENU_CAT_LABELS[key] : 'Full Menu';
+      svcLbl.textContent = label;
     }
-    const selEl = document.getElementById('menu-category-select');
-    if (selEl) {
-      selEl.value = isDropKey ? key : 'all';
-    }
-    toggleFullMenuDropdown(false);
-    setVegCheeseMode('all');
-    setIconFilter(key, { scrollToMenu: false });
-    if (scrollToSection) {
-      const targetEl = document.querySelector('.spotlight-section') || document.querySelector('.menu-section-head');
-      if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const pickerLbl = document.getElementById('menu-cat-picker-label');
+    if (pickerLbl) {
+      pickerLbl.textContent = key === 'all' ? 'Full Menu: All' : label;
     }
   }
 
+  function selectFullMenuCategory(filterKey, { scrollToSection = false } = {}) {
+    const key = filterKey || 'all';
+    toggleFullMenuDropdown(false);
+    toggleMenuCatPopup(false);
+    syncCategoryLabelsUI(key);
+    setVegCheeseMode('all');
+    setIconFilter(key, { scrollToMenu: scrollToSection });
+  }
+
   function setVegCheeseMode(mode) {
-    const safeMode = mode === 'veg' ? 'veg' : 'all';
+    const safeMode = mode === 'veg' ? 'veg' : mode === 'cheese' ? 'cheese' : 'all';
     ui.vegCheeseMode = safeMode;
     const card = document.getElementById('veg-cheese-switch');
     if (card) card.dataset.mode = safeMode;
@@ -1268,24 +1298,14 @@
         }
       }
     });
-    const isDropKey = Object.prototype.hasOwnProperty.call(FULL_MENU_CAT_LABELS, filterKey);
-    const selEl = document.getElementById('menu-category-select');
-    if (selEl) selEl.value = isDropKey ? filterKey : 'all';
-    document.querySelectorAll('#full-menu-dropdown .fm-drop-item').forEach((item) => {
-      item.classList.toggle('active', item.dataset.fmCat === (isDropKey ? filterKey : 'all'));
-    });
-    const svcLbl = document.getElementById('service-menu-label');
-    if (svcLbl) svcLbl.textContent = isDropKey ? FULL_MENU_CAT_LABELS[filterKey] : 'Full Menu';
+    syncCategoryLabelsUI(filterKey);
 
     const spotWrap = document.getElementById('spotlight-carousel');
     if (spotWrap) spotWrap.scrollLeft = 0;
     renderSpotlight();
     renderMenuGrid();
     if (scrollToMenu && filterKey !== 'all') {
-      const headEl = document.querySelector('.menu-section-head');
-      if (headEl) {
-        headEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      scrollDownToMenuGrid();
     }
   }
 
@@ -1380,7 +1400,22 @@
     const wrap = document.getElementById('spotlight-carousel');
     const prevScrollLeft = wrap ? wrap.scrollLeft : 0;
     if (!list.length) {
-      wrap.innerHTML = `<div style="padding:18px;color:#7c6858;font-size:13px;">No matching Frankies for this filter. Switch Veg / Cheese above to view all rolls!</div>`;
+      const catLabel = FILTER_DISPLAY_LABELS[ui.iconFilter] || 'Full Menu';
+      const emptyTitle =
+        ui.spotlightTab === 'fast10'
+          ? `${catLabel === 'Full Menu' ? 'Signature specials' : catLabel} are cooked fresh to order`
+          : `No ${catLabel.toLowerCase()} items in this view`;
+      const emptySub =
+        ui.spotlightTab === 'fast10'
+          ? 'Freshly grilled in ~12 mins. Switch to Top Selling or browse Full Tawa Menu below.'
+          : 'Tap All Menu to view every freshly cooked item at Frankie Station.';
+      wrap.innerHTML = `
+        <div class="spot-empty-state">
+          <div class="spot-empty-title">${escapeHtml(emptyTitle)}</div>
+          <div class="spot-empty-sub">${escapeHtml(emptySub)}</div>
+          <button type="button" class="btn-outline btn-spot-empty-act" id="btn-spot-empty-switch">${ui.spotlightTab === 'fast10' ? 'Show Top Selling →' : 'Show Full Menu →'}</button>
+        </div>
+      `;
       updateSpotlightNavState();
       return;
     }
@@ -1423,7 +1458,7 @@
               >${isFav ? '♥' : '♡'}</button>
               <div class="spot-scrim">
                 <div class="spot-offer-line">${priceBadge}</div>
-                <div class="spot-disclaimer">*Actual product may vary from image</div>
+                <div class="spot-disclaimer">*Actual product may vary</div>
               </div>
             </div>
             <div class="spot-body">
@@ -2429,10 +2464,21 @@
       });
     }
 
-    const menuCatSelect = document.getElementById('menu-category-select');
-    if (menuCatSelect) {
-      menuCatSelect.addEventListener('change', (e) => {
-        selectFullMenuCategory(e.target.value, { scrollToSection: true });
+    const menuCatBtn = document.getElementById('btn-menu-cat-picker');
+    if (menuCatBtn) {
+      menuCatBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleFullMenuDropdown(false);
+        toggleMenuCatPopup();
+      });
+    }
+
+    const menuCatPopup = document.getElementById('menu-cat-popup');
+    if (menuCatPopup) {
+      menuCatPopup.addEventListener('click', (e) => {
+        const item = e.target.closest('.mc-pop-item[data-fm-cat]');
+        if (!item) return;
+        selectFullMenuCategory(item.dataset.fmCat, { scrollToSection: true });
       });
     }
 
@@ -2441,6 +2487,12 @@
       if (dd && !dd.classList.contains('hidden')) {
         if (!e.target.closest('#full-menu-dropdown') && !e.target.closest('#btn-service-full-menu')) {
           toggleFullMenuDropdown(false);
+        }
+      }
+      const pop = document.getElementById('menu-cat-popup');
+      if (pop && !pop.classList.contains('hidden')) {
+        if (!e.target.closest('#menu-cat-picker')) {
+          toggleMenuCatPopup(false);
         }
       }
     });
@@ -2490,7 +2542,7 @@
     window.addEventListener('scroll', updateMobileCartBarVisibility, { passive: true });
     window.addEventListener('resize', updateMobileCartBarVisibility, { passive: true });
 
-    // Switchable VEG <-> CHEESE Toggle Widget (No Non-Veg)
+    // Switchable Pure Veg Controls (Guarded when static badge pill is rendered)
     function resetIconFilterForSwitch() {
       if (ui.iconFilter !== 'all') {
         ui.iconFilter = 'all';
@@ -2507,19 +2559,38 @@
         setVegCheeseMode(nextMode);
       });
     });
-    document.getElementById('btn-vc-cycle').addEventListener('click', () => {
-      const next = ui.vegCheeseMode === 'veg' ? 'all' : 'veg';
-      resetIconFilterForSwitch();
-      setVegCheeseMode(next);
-    });
+    const vcCycleBtn = document.getElementById('btn-vc-cycle');
+    if (vcCycleBtn) {
+      vcCycleBtn.addEventListener('click', () => {
+        const next = ui.vegCheeseMode === 'veg' ? 'all' : 'veg';
+        resetIconFilterForSwitch();
+        setVegCheeseMode(next);
+      });
+    }
 
     // Icon Filter Strip
     document.getElementById('menu-category-pills').addEventListener('click', (e) => {
       const btn = e.target.closest('.icon-filter-btn[data-filter]');
       if (!btn) return;
       const key = btn.dataset.filter;
-      setVegCheeseMode(key === 'cheese' ? 'cheese' : 'all');
-      setIconFilter(key, { scrollToMenu: true });
+      toggleFullMenuDropdown(false);
+      toggleMenuCatPopup(false);
+      setVegCheeseMode('all');
+      setIconFilter(key, { scrollToMenu: key !== 'all' });
+    });
+
+    // Empty Spotlight Switch Action
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#btn-spot-empty-switch')) return;
+      if (ui.spotlightTab === 'fast10') {
+        ui.spotlightTab = 'top_selling';
+        document.querySelectorAll('#spotlight-switcher .seg-btn').forEach((b) =>
+          b.classList.toggle('active', b.dataset.spot === 'top_selling')
+        );
+        renderSpotlight();
+      } else {
+        selectFullMenuCategory('all', { scrollToSection: false });
+      }
     });
 
     // Hero Quick Track & Deal Mini-Cards
