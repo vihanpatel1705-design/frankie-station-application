@@ -1400,6 +1400,7 @@
     const wrap = document.getElementById('spotlight-carousel');
     const prevScrollLeft = wrap ? wrap.scrollLeft : 0;
     if (!list.length) {
+      wrap.classList.add('is-empty');
       const catLabel = FILTER_DISPLAY_LABELS[ui.iconFilter] || 'Full Menu';
       const emptyTitle =
         ui.spotlightTab === 'fast10'
@@ -1411,8 +1412,10 @@
           : 'Tap All Menu to view every freshly cooked item at Frankie Station.';
       wrap.innerHTML = `
         <div class="spot-empty-state">
-          <div class="spot-empty-title">${escapeHtml(emptyTitle)}</div>
-          <div class="spot-empty-sub">${escapeHtml(emptySub)}</div>
+          <div class="spot-empty-copy">
+            <div class="spot-empty-title">${escapeHtml(emptyTitle)}</div>
+            <div class="spot-empty-sub">${escapeHtml(emptySub)}</div>
+          </div>
           <button type="button" class="btn-outline btn-spot-empty-act" id="btn-spot-empty-switch">${ui.spotlightTab === 'fast10' ? 'Show Top Selling →' : 'Show Full Menu →'}</button>
         </div>
       `;
@@ -1420,6 +1423,7 @@
       return;
     }
 
+    wrap.classList.remove('is-empty');
     wrap.innerHTML = list
       .map((item) => {
         const isFav = ui.favorites.includes(item.id);

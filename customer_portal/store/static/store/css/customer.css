@@ -1852,36 +1852,52 @@ html[data-theme='dark'] .pureveg-pill-text {
   text-overflow: ellipsis;
 }
 
+.spotlight-carousel.is-empty {
+  display: block !important;
+  overflow: visible;
+  padding-bottom: 0;
+}
+
 .spot-empty-state {
-  grid-column: 1 / -1;
-  padding: 20px 16px;
-  text-align: center;
+  width: 100%;
+  padding: 16px 18px;
+  text-align: left;
   border-radius: 14px;
   background: #faf5ec;
   border: 1px dashed var(--border-color);
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.spot-empty-copy {
+  flex: 1 1 190px;
+  min-width: 0;
 }
 
 .spot-empty-title {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 800;
   color: var(--text-main);
+  line-height: 1.3;
 }
 
 .spot-empty-sub {
+  margin-top: 3px;
   font-size: 12px;
   color: var(--text-muted);
-  max-width: 340px;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .btn-spot-empty-act {
-  margin-top: 4px;
-  padding: 6px 14px;
+  margin-top: 0;
+  padding: 8px 14px;
   font-size: 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .food-img-disclaimer {
