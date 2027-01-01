@@ -112,7 +112,7 @@
         <div class="service-tabs-row" role="tablist" aria-label="Service Modes">
           <button type="button" class="service-tab active" data-service="menu">
             <svg class="svc-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
-            <span>Frankies</span>
+            <span>Full Menu</span>
           </button>
           <button type="button" class="service-tab" data-service="fast10">
             <span class="svc-badge">10 MIN</span>
@@ -142,7 +142,7 @@
                   type="text"
                   id="menu-search"
                   class="menu-search-input"
-                  aria-label="Search Frankies"
+                  aria-label="Search Frankies, Jain, Quesadillas, Fries &amp; Burgers"
                   autocomplete="off"
                 />
                 <span class="search-anim-hint" id="search-anim-hint" aria-hidden="true">
@@ -186,10 +186,10 @@
             </div>
           </div>
 
-          <!-- Instant Frankie Types & Live Search Results Panel -->
+          <!-- Instant Menu Types & Live Search Results Panel -->
           <div class="search-live-panel hidden" id="search-live-panel">
             <div class="search-live-head">
-              <span class="search-live-title" id="search-live-title">Select Frankie Type or Search</span>
+              <span class="search-live-title" id="search-live-title">Select Category or Search Menu</span>
               <button type="button" class="btn-close-search" id="btn-close-search">Close ✕</button>
             </div>
             <div class="search-type-chips" id="search-type-chips">
@@ -197,6 +197,10 @@
               <button type="button" class="stype-chip" data-stype="Veg">Pure Veg</button>
               <button type="button" class="stype-chip" data-stype="Paneer &amp; Cheese">Paneer &amp; Cheese</button>
               <button type="button" class="stype-chip" data-stype="Special">Special</button>
+              <button type="button" class="stype-chip" data-stype="Jain Frankie">Jain Frankie</button>
+              <button type="button" class="stype-chip" data-stype="Quesadillas">Quesadillas</button>
+              <button type="button" class="stype-chip" data-stype="Fries">Fries</button>
+              <button type="button" class="stype-chip" data-stype="Burgers">Burgers</button>
             </div>
             <div class="search-live-results" id="search-live-results"></div>
           </div>
@@ -206,6 +210,26 @@
             <button type="button" class="icon-filter-btn active" data-filter="all">
               <span class="icon-tile icon-tile-img"><img src="images/classic-veg-aloo.jpg" alt="All" /></span>
               <span>All</span>
+            </button>
+            <button type="button" class="icon-filter-btn" data-filter="frankies">
+              <span class="icon-tile icon-tile-img"><img src="images/schezwan-paneer.jpg" alt="Frankies" /></span>
+              <span>Frankies</span>
+            </button>
+            <button type="button" class="icon-filter-btn" data-filter="jain">
+              <span class="icon-tile icon-tile-img"><img src="images/jain-frankie.jpg" alt="Jain Frankie" /></span>
+              <span>Jain Frankie</span>
+            </button>
+            <button type="button" class="icon-filter-btn" data-filter="quesadillas">
+              <span class="icon-tile icon-tile-img"><img src="images/quesadilla.jpg" alt="Quesadillas" /></span>
+              <span>Quesadillas</span>
+            </button>
+            <button type="button" class="icon-filter-btn" data-filter="fries">
+              <span class="icon-tile icon-tile-img"><img src="images/fries.jpg" alt="Fries" /></span>
+              <span>Fries</span>
+            </button>
+            <button type="button" class="icon-filter-btn" data-filter="burgers">
+              <span class="icon-tile icon-tile-img"><img src="images/burger.jpg" alt="Burgers" /></span>
+              <span>Burgers</span>
             </button>
             <button type="button" class="icon-filter-btn" data-filter="under99">
               <span class="icon-tile icon-tile-deal">₹99</span>
@@ -234,8 +258,8 @@
             <div class="hero-top-flex">
               <div class="hero-copy">
                 <div class="hero-kicker" id="hero-slide-kicker">CRAFTED FRESH IN BEIGE-GOLD TAWA BUTTER • NO NON-VEG</div>
-                <h1 class="hero-title" id="hero-slide-title">Fresh Pure Veg &amp; Cheese Frankies</h1>
-                <p class="hero-sub" id="hero-slide-sub">Switch cleanly between Classic Veg and Loaded Cheese rolls, customize your spice, and track every flip on the live counter.</p>
+                <h1 class="hero-title" id="hero-slide-title">Fresh Frankies, Quesadillas, Fries &amp; Burgers</h1>
+                <p class="hero-sub" id="hero-slide-sub">Explore Pure Veg &amp; Jain Frankies, crispy Quesadillas, loaded Fries &amp; Burgers — customize your spice and track live!</p>
                 <div class="hero-carousel-dots" id="hero-carousel-dots" aria-label="Banner Slides">
                   <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
                   <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
@@ -342,8 +366,8 @@
         <div class="menu-column">
           <div class="menu-section-head">
             <div>
-              <h2 class="menu-section-title" id="menu-heading">All Pure Veg &amp; Cheese Frankies</h2>
-              <div class="menu-results-sub" id="menu-results-summary">Showing all 7 freshly prepared rolls</div>
+              <h2 class="menu-section-title" id="menu-heading">All Pure Veg Menu Items</h2>
+              <div class="menu-results-sub" id="menu-results-summary">Showing freshly prepared Frankies, Jain, Quesadillas, Fries &amp; Burgers</div>
             </div>
           </div>
           <div class="menu-grid" id="menu-grid"></div>
@@ -357,10 +381,10 @@
             </div>
             <div class="fs-ender-display">
               <div class="fs-ender-kicker">100% PURE VEG &amp; CHEESE KITCHEN</div>
-              <div class="fs-ender-headline">Rolled fresh with love,<br>hot off the tawa!</div>
-              <p class="fs-ender-sub" id="menu-ender-sub">All 7 Pure Veg &amp; Loaded Cheese Frankies shown above • Prepared fresh to order</p>
+              <div class="fs-ender-headline">Crafted fresh with love,<br>hot off the tawa &amp; fryer!</div>
+              <p class="fs-ender-sub" id="menu-ender-sub">All Pure Veg Frankies, Jain Rolls, Quesadillas, Fries &amp; Burgers shown above</p>
               <div class="fs-ender-actions">
-                <button type="button" class="btn-outline fs-ender-btn hidden" id="btn-ender-reset-filters">Show All Frankies</button>
+                <button type="button" class="btn-outline fs-ender-btn hidden" id="btn-ender-reset-filters">Show All Menu Items</button>
                 <button type="button" class="btn-outline fs-ender-btn" id="btn-ender-top">Back to Top ↑</button>
                 <button type="button" class="btn-primary fs-ender-btn hidden" id="btn-ender-view-tray">View Order Tray →</button>
               </div>
@@ -452,7 +476,7 @@
               </div>
 
               <div class="tray-inside-items-head">
-                <strong>Selected Frankies</strong>
+                <strong>Selected Items</strong>
               </div>
               <div class="cart-items-list tray-page-items" id="cart-items-list"></div>
             </div>
@@ -517,7 +541,7 @@
               </span>
               <span class="pay-choice-copy">
                 <strong>Online Payments</strong>
-                <span>Google Pay, Paytm, PhonePe, Razorpay</span>
+                <span>Google Pay, Paytm, PhonePe &amp; Other UPI Apps</span>
               </span>
               <span class="pay-choice-arrow">›</span>
             </button>
@@ -562,19 +586,39 @@
                 </span>
                 <span class="pay-app-go">›</span>
               </button>
-              <button type="button" class="pay-app-tile" data-online-app="razorpay">
-                <span class="pay-app-badge pay-badge-rzp">R</span>
+              <button type="button" class="pay-app-tile" id="btn-pay-online-other" data-online-app="other">
+                <span class="pay-app-badge pay-badge-upi">₹</span>
                 <span class="pay-app-info">
-                  <strong>Razorpay</strong>
-                  <span>UPI, Wallets &amp; NetBanking</span>
+                  <strong>Other UPI Apps</strong>
+                  <span>BHIM, Amazon Pay, Bank UPI</span>
                 </span>
                 <span class="pay-app-go">›</span>
               </button>
             </div>
-            <button type="button" class="pay-other-upi-btn" id="btn-pay-online-other" data-online-app="other">
-              <span>Other UPI Apps (BHIM, Amazon Pay, Bank UPI)</span>
-              <span>→</span>
-            </button>
+
+            <!-- Laptop/Desktop Only: Direct Scan & Pay UPI QR Card (stays hidden on Mobile & APK) -->
+            <div class="pay-laptop-qr-wrap hidden" id="pay-laptop-qr-wrap">
+              <div class="pay-laptop-qr-card" id="pay-laptop-qr-card">
+                <div class="pay-laptop-qr-top">
+                  <span class="pay-laptop-qr-badge" id="pay-laptop-qr-badge">Scan &amp; Pay • Google Pay / Any UPI</span>
+                  <button type="button" class="pay-qr-expand-btn" id="btn-cust-expand-upi-qr">Expand ⤢</button>
+                </div>
+                <div class="pay-laptop-qr-body">
+                  <div class="pay-laptop-qr-svg" id="pay-laptop-qr-svg" role="button" tabindex="0" title="Click to enlarge QR code"></div>
+                  <div class="pay-laptop-qr-meta">
+                    <div class="pay-laptop-qr-amt" id="pay-laptop-qr-amt">Pay ₹0</div>
+                    <div class="pay-laptop-qr-payee" id="pay-laptop-qr-payee">To Frankie Station</div>
+                    <div class="pay-laptop-qr-hint" id="pay-laptop-qr-hint">Scan with Google Pay, PhonePe, Paytm, or BHIM on your phone.</div>
+                    <div class="pay-upi-id-row hidden" id="pay-laptop-upi-row">
+                      <code id="pay-laptop-upi-code"></code>
+                      <button type="button" class="pay-copy-upi-btn" id="btn-cust-copy-upi">Copy</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pay-config-notice hidden" id="pay-laptop-qr-demo-note"></div>
+              <button type="button" class="btn-primary pay-confirm-btn" id="btn-pay-laptop-qr-confirm">I've Paid — Confirm Order &amp; Get Token →</button>
+            </div>
           </div>
 
           <!-- Step 3: Direct UPI App Launch -->
@@ -585,6 +629,7 @@
             </div>
             <div class="pay-upi-direct-card" id="pay-upi-direct-card">
               <div class="pay-upi-direct-badge" id="pay-upi-direct-badge">G</div>
+              <div class="pay-upi-direct-qr hidden" id="pay-upi-direct-qr"></div>
               <div class="pay-upi-direct-meta">
                 <div class="pay-upi-direct-amt" id="pay-upi-qr-amt">Pay ₹0</div>
                 <div class="pay-upi-direct-payee" id="pay-upi-qr-payee">To Frankie Station</div>
@@ -1295,6 +1340,32 @@
     </div>
   </div>
 
+  <!-- MODAL: Laptop UPI QR Scan & Pay Popup -->
+  <div class="modal-backdrop hidden" id="modal-cust-upi-qr">
+    <div class="modal-box modal-sm modal-cust-qr-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="cust-qr-modal-title">Scan &amp; Pay via UPI</h3>
+          <div class="cust-qr-modal-sub" id="cust-qr-modal-sub">Frankie Station Official UPI QR</div>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-cust-upi-qr" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body cust-qr-modal-body">
+        <div class="cust-qr-modal-amt" id="cust-qr-modal-amt">Pay ₹0</div>
+        <div class="cust-qr-modal-svg-wrap" id="cust-qr-modal-svg"></div>
+        <div class="cust-qr-modal-upi-row hidden" id="cust-qr-modal-upi-row">
+          <code class="cust-qr-modal-upi-pill" id="cust-qr-modal-upi-id"></code>
+          <button type="button" class="pay-copy-upi-btn" id="btn-cust-modal-copy-upi">Copy</button>
+        </div>
+        <div class="cust-qr-modal-hint" id="cust-qr-modal-hint">Scan this QR code with Google Pay, PhonePe, Paytm, or any UPI app on your phone, then click below to get your Token.</div>
+        <div class="cust-qr-modal-actions">
+          <button type="button" class="btn-primary pay-confirm-btn" id="btn-cust-qr-confirm">I've Paid — Confirm &amp; Get Token →</button>
+          <button type="button" class="btn-outline" data-close="modal-cust-upi-qr">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Stack -->
   <div class="toast-container" id="toast-container"></div>
   
@@ -1304,6 +1375,7 @@
   <script id="firebase-web-config" type="application/json">{"apiKey": "AIzaSyAQlgvThKusz8YSGLIdMndrfvSPsnXgcY8", "authDomain": "frankie-station-dc4a1.firebaseapp.com", "projectId": "frankie-station-dc4a1", "storageBucket": "frankie-station-dc4a1.firebasestorage.app", "messagingSenderId": "52486587085", "appId": "1:52486587085:web:40f9a3942bdd4ff9629f84"}</script>
   <script id="firebase-configured" type="application/json">true</script>
   <script id="payment-config" type="application/json">{"shopUpiId": "vihanpatel1705@oksbi", "shopUpiName": "Frankie Station", "razorpayKeyId": ""}</script>
+  <script src="js/upi_qr.js"></script>
   <script src="js/cloud_bridge.js"></script>
   <script src="js/android_offline_api.js"></script>
   <script src="js/customer.js"></script>

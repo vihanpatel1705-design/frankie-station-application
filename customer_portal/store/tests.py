@@ -49,7 +49,11 @@ class CustomerPortalStandaloneTests(TestCase):
         self.client, self.customer_profile = _create_customer_client()
 
     def test_seeded_menu_and_orders_exist(self):
-        self.assertEqual(MenuItem.objects.count(), 7)
+        self.assertGreaterEqual(MenuItem.objects.count(), 65)
+        self.assertTrue(MenuItem.objects.filter(category='Jain Frankie', name='Cheese Chilli Paneer Jain Frankie', selling_price=130).exists())
+        self.assertTrue(MenuItem.objects.filter(category='Quesadillas', name='Paneer Makhani Quesadilla', selling_price=230).exists())
+        self.assertTrue(MenuItem.objects.filter(category='Fries', name='Peri Peri Fries', selling_price=130).exists())
+        self.assertTrue(MenuItem.objects.filter(category='Burgers', name='Double Cheese Burger', selling_price=130).exists())
         self.assertTrue(CustomerOrder.objects.filter(order_number=112, status='Completed').exists())
         self.assertTrue(CustomerOrder.objects.filter(order_number=113, status='Preparing').exists())
         ord112 = self.client.get('/api/orders/112/').json()['order']
@@ -78,7 +82,13 @@ class CustomerPortalStandaloneTests(TestCase):
             self.assertContains(resp, 'Google Pay')
             self.assertContains(resp, 'Paytm')
             self.assertContains(resp, 'PhonePe')
-            self.assertContains(resp, 'Razorpay')
+            self.assertContains(resp, 'Other UPI Apps')
+            self.assertNotContains(resp, 'data-online-app="razorpay"')
+            self.assertContains(resp, 'data-filter="jain"')
+            self.assertContains(resp, 'data-filter="quesadillas"')
+            self.assertContains(resp, 'data-filter="fries"')
+            self.assertContains(resp, 'data-filter="burgers"')
+            self.assertContains(resp, 'data-stype="Jain Frankie"')
             self.assertContains(resp, 'id="btn-pay-choice-cards"')
             self.assertContains(resp, 'Pay with Credit or Debit Card via Razorpay')
             self.assertContains(resp, 'id="pay-step-gateway"')
@@ -120,7 +130,7 @@ class CustomerPortalStandaloneTests(TestCase):
         data = resp.json()
         self.assertTrue(data['ok'])
         self.assertEqual(data['menu']['mode'], 'standalone')
-        self.assertEqual(len(data['menu']['items']), 7)
+        self.assertGreaterEqual(len(data['menu']['items']), 65)
         self.assertEqual(data['menu']['next_order_number'], 114)
 
     def test_place_order_computes_gst_deducts_qty_and_tracks(self):
@@ -886,3 +896,10 @@ class PosSqliteSourceColumnSyncTests(TestCase):
         self.assertIn('function openCustQrPopupModal(appKey)', js_src)
         self.assertIn('openCustQrPopupModal(appKey)', js_src)
         self.assertIn('FrankieAndroidBridge.launchUpiPayment', js_src)
+
+        bridge_js = (Path(__file__).resolve().parent.parent / 'netlify' / 'cloud_bridge.js').read_text(encoding='utf-8')
+        self.assertIn('Paneer Makhani Quesadilla', bridge_js)
+        self.assertIn('Peri Peri Fries', bridge_js)
+        self.assertIn('Double Cheese Burger', bridge_js)
+        self.assertIn('Cheese Chilli Paneer Jain Frankie', bridge_js)
+        self.assertIn("'_menu_v2'", bridge_js)

@@ -11,20 +11,32 @@ from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 
+from .catalog_data import LEGACY_BESTSELLERS, LEGACY_DESCRIPTIONS, MENU_BOARD_ITEMS
 from .models import CustomerOrder, CustomerOrderItem, MenuItem, StoreFeedback, StoreMeta, round_half_up
 from .seed import IMAGE_BY_NAME, seed_customer_store
 
 DEFAULT_DESCRIPTIONS = {
-    'Classic Veg Aloo Frankie': 'Butter-toasted roti filled with spiced potato masala, crunchy cabbage & onions, tangy mint chutney & eggless garlic mayo.',
-    'Schezwan Paneer Frankie': 'Soft malai paneer cubes tossed in fiery Schezwan sauce with crisp shredded veggies, fresh mint chutney & toasted butter wrap.',
-    'Cheese Mayo Veg Frankie': 'Creamy eggless garlic mayo and melted grated cheese layered generously over spiced aloo masala and crunchy slaw.',
-    'Tandoori Aloo Tikki Frankie': 'Smoky aloo tikki masala paired with spicy Schezwan kick, cooling mint coriander chutney, creamy mayo & toasted wrap.',
-    'Classic Chesse Overload Frankie': 'Pure melted cheese heaven wrapped with crunchy cabbage, red onions and our signature tangy street-style masala.',
-    'Franki Station Special': 'Our #1 bestseller! Grilled malai paneer cubes + loaded melted cheese, crunchy slaw and extra signature Frankie masala.',
-    'Classic Veg Frankie': 'Traditional Mumbai-style potato masala roll seasoned with signature Frankie spice mix and rich salted butter.',
+    **LEGACY_DESCRIPTIONS,
+    **{it['name']: it['description'] for it in MENU_BOARD_ITEMS},
 }
 
-BESTSELLER_NAMES = {'Classic Veg Aloo Frankie', 'Schezwan Paneer Frankie', 'Franki Station Special'}
+BESTSELLER_NAMES = set(LEGACY_BESTSELLERS) | {
+    it['name'] for it in MENU_BOARD_ITEMS if it.get('is_bestseller')
+}
+
+META_BY_NAME = {it['name']: it for it in MENU_BOARD_ITEMS}
+
+
+def _default_image_for_category(category=''):
+    if category == 'Jain Frankie':
+        return '/static/store/images/jain-frankie.jpg'
+    if category == 'Quesadillas':
+        return '/static/store/images/quesadilla.jpg'
+    if category == 'Fries':
+        return '/static/store/images/fries.jpg'
+    if category == 'Burgers':
+        return '/static/store/images/burger.jpg'
+    return '/static/store/images/classic-veg-aloo.jpg'
 
 
 def _now_time_label():
@@ -79,10 +91,13 @@ def _ensure_standalone_seeded():
         seed_customer_store(force=False)
 
 
-def _resolve_item_image(name, custom_url=''):
-    if custom_url:
-        return custom_url
-    return IMAGE_BY_NAME.get(name, '/static/store/images/classic-veg-aloo.jpg')
+def _resolve_item_image(name, custom_url='', category=''):
+    url = str(custom_url or '').strip()
+    if url.startswith('/static/pos/images/'):
+        return '/static/store/images/' + url.split('/static/pos/images/', 1)[1]
+    if url:
+        return url
+    return IMAGE_BY_NAME.get(name, _default_image_for_category(category))
 
 
 def _serialize_tracker_steps(current_step, is_cancelled=False):
@@ -140,22 +155,23 @@ def get_menu_payload():
                 if float(r['quantity']) > 0
             ]
             can_make = min(caps) if caps else 0
-            img = _resolve_item_image(v['name'], v['image_url'] or '')
+            img = _resolve_item_image(v['name'], v['image_url'] or '', v['category'])
+            meta_row = META_BY_NAME.get(v['name'])
             items.append({
                 'id': v['id'],
                 'name': v['name'],
                 'category': v['category'],
                 'description': DEFAULT_DESCRIPTIONS.get(
                     v['name'],
-                    'Freshly rolled vegetarian Frankie wrap grilled with salted butter and signature spices.',
+                    'Freshly prepared 100% Pure Veg Frankie Station specialty with house-crafted spices.',
                 ),
                 'ingredients_text': ' • '.join(r['ing_name'] for r in rlist),
                 'selling_price': int(v['selling_price']),
                 'image_url': img,
                 'available_qty': can_make,
                 'is_bestseller': v['name'] in BESTSELLER_NAMES,
-                'prep_minutes': 10,
-                'spice_tag': 'Spicy' if 'Schezwan' in v['name'] or 'Tandoori' in v['name'] else 'Medium',
+                'prep_minutes': int(meta_row['prep_minutes']) if meta_row else 10,
+                'spice_tag': (meta_row['spice_tag'] if meta_row else ('Spicy' if 'Schezwan' in v['name'] or 'Tandoori' in v['name'] or 'Chilli' in v['name'] else 'Medium')),
             })
 
         return {
@@ -181,7 +197,7 @@ def get_menu_payload():
             'description': m.description,
             'ingredients_text': m.ingredients_text,
             'selling_price': m.selling_price,
-            'image_url': _resolve_item_image(m.name, m.image_path),
+            'image_url': _resolve_item_image(m.name, m.image_path, m.category),
             'available_qty': m.available_qty,
             'is_bestseller': m.is_bestseller,
             'prep_minutes': m.prep_minutes,

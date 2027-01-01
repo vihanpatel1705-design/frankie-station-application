@@ -259,12 +259,19 @@
     return (
       item.category === 'Paneer & Cheese' ||
       (item.ingredients_text || '').toLowerCase().includes('cheese') ||
-      (item.name || '').toLowerCase().includes('cheese')
+      (item.name || '').toLowerCase().includes('cheese') ||
+      (item.name || '').toLowerCase().includes('cheesy')
     );
   }
 
   function isVegWrapItem(item) {
-    return item.category === 'Veg';
+    return (
+      item.category === 'Veg' ||
+      item.category === 'Jain Frankie' ||
+      item.category === 'Fries' ||
+      item.category === 'Burgers' ||
+      item.category === 'Quesadillas'
+    );
   }
 
   function fillProfileFormFields() {
@@ -1228,12 +1235,18 @@
       if (ui.vegCheeseMode === 'cheese' && !isCheeseItem(item)) return false;
 
       // Icon filter strip
+      if (ui.iconFilter === 'frankies' && !['Veg', 'Paneer & Cheese', 'Special'].includes(item.category)) return false;
+      if (ui.iconFilter === 'jain' && item.category !== 'Jain Frankie') return false;
+      if (ui.iconFilter === 'quesadillas' && item.category !== 'Quesadillas') return false;
+      if (ui.iconFilter === 'fries' && item.category !== 'Fries') return false;
+      if (ui.iconFilter === 'burgers' && item.category !== 'Burgers') return false;
       if (ui.iconFilter === 'under99' && item.selling_price > 99) return false;
       if (ui.iconFilter === 'cheese' && !isCheeseItem(item)) return false;
       if (
         ui.iconFilter === 'special' &&
         item.category !== 'Special' &&
-        !(item.name || '').toLowerCase().includes('special')
+        !(item.name || '').toLowerCase().includes('special') &&
+        !(item.name || '').toLowerCase().includes('sp.')
       ) {
         return false;
       }
@@ -1316,6 +1329,14 @@
         const inCartQty = getItemQtyInCart(item.id);
         const topLabel = item.is_bestseller ? 'TOP SELLING' : isCheeseItem(item) ? 'CHEESE PICK' : 'PURE VEG';
         const priceBadge = item.selling_price <= 99 ? `ONLY ₹${item.selling_price}` : `AT ₹${item.selling_price}`;
+        const addBtnLabel =
+          item.category === 'Quesadillas'
+            ? '+ Add Quesadilla'
+            : item.category === 'Fries'
+            ? '+ Add Fries'
+            : item.category === 'Burgers'
+            ? '+ Add Burger'
+            : '+ Add Roll';
         const actionHtml =
           inCartQty > 0
             ? `
@@ -1325,7 +1346,7 @@
                 <button type="button" class="stepper-btn js-card-inc" data-id="${item.id}">+</button>
               </div>
             `
-            : `<button type="button" class="btn-add-food js-card-add" data-id="${item.id}" style="width:100%;" ${item.available_qty <= 0 ? 'disabled' : ''}>${item.available_qty <= 0 ? 'Sold Out' : '+ Add Roll'}</button>`;
+            : `<button type="button" class="btn-add-food js-card-add" data-id="${item.id}" style="width:100%;" ${item.available_qty <= 0 ? 'disabled' : ''}>${item.available_qty <= 0 ? 'Sold Out' : addBtnLabel}</button>`;
 
         return `
           <article class="spot-card">
@@ -1381,8 +1402,8 @@
     });
 
     titleEl.textContent = q
-      ? `${matches.length} Frankie match${matches.length === 1 ? '' : 'es'} for "${ui.search.trim()}"`
-      : `Frankie Types & Menu (${matches.length} rolls)`;
+      ? `${matches.length} menu match${matches.length === 1 ? '' : 'es'} for "${ui.search.trim()}"`
+      : `Full Menu & Categories (${matches.length} items)`;
 
     if (!matches.length) {
       resultsEl.innerHTML = `<div class="search-empty-msg">No Frankie matches that filter. Try another type tab above.</div>`;
@@ -1520,12 +1541,12 @@
     if (pillEl) {
       pillEl.textContent = isFiltered
         ? `✦ Showing ${shownCount} of ${totalCount} ✦`
-        : `✦ End of Menu (${shownCount} Fresh Rolls) ✦`;
+        : `✦ End of Menu (${shownCount} Fresh Items) ✦`;
     }
     if (subEl) {
       subEl.textContent = isFiltered
-        ? `Showing ${shownCount} matching Frankie${shownCount === 1 ? '' : 's'} • Tap below to view all ${totalCount} items`
-        : `All ${totalCount} Pure Veg & Loaded Cheese Frankies shown above • Prepared fresh to order`;
+        ? `Showing ${shownCount} matching item${shownCount === 1 ? '' : 's'} • Tap below to view all ${totalCount} items`
+        : `All ${totalCount} Pure Veg Frankies, Jain Rolls, Quesadillas, Fries & Burgers shown above`;
     }
     if (resetBtn) {
       resetBtn.classList.toggle('hidden', !isFiltered);
@@ -1553,21 +1574,26 @@
     const list = getFilteredItems();
 
     const modeTitleMap = {
-      all: 'All Pure Veg & Cheese Frankies',
-      veg: 'Pure Veg Wraps (Classic Potato & Tikki)',
-      cheese: 'Cheese & Malai Paneer Frankies',
+      all: 'All Pure Veg Menu Items',
+      veg: 'Pure Veg Menu (Frankies, Jain, Quesadillas, Fries & Burgers)',
+      cheese: 'Cheese & Malai Paneer Specials',
     };
     const iconTitleMap = {
-      under99: 'Frankies Under ₹99',
-      cheese: 'Cheese Frankies',
-      special: 'Franki Station Special',
-      fast10: '10-Min Quick Grill Frankies',
-      favorites: 'Your Saved Frankies',
+      frankies: 'Pure Veg & Cheese Frankies',
+      jain: 'Jain Frankies (No Onion • No Garlic • No Potato)',
+      quesadillas: 'Loaded Quesadillas',
+      fries: 'Crispy & Loaded Fries',
+      burgers: 'Fresh Pure Veg Burgers',
+      under99: 'Pocket Friendly Bites Under ₹99',
+      cheese: 'Melted Cheese & Paneer Picks',
+      special: 'Frankie Station Specials',
+      fast10: '10-Min Quick Grill Items',
+      favorites: 'Your Saved Favorites',
     };
     document.getElementById('menu-heading').textContent =
       iconTitleMap[ui.iconFilter] || modeTitleMap[ui.vegCheeseMode] || modeTitleMap.all;
     document.getElementById('menu-results-summary').textContent =
-      `Showing ${list.length} freshly made Frankie${list.length === 1 ? '' : 's'} (100% Vegetarian)`;
+      `Showing ${list.length} freshly made item${list.length === 1 ? '' : 's'} (100% Pure Vegetarian)`;
 
     const grid = document.getElementById('menu-grid');
     if (!list.length) {
@@ -3524,10 +3550,11 @@
     // 1. Zomato-style rotating animated search suggestions
     const words = [
       'Veg Aloo Frankie',
-      'Schezwan Paneer',
-      'Cheese Overload',
-      'Station Special',
-      'Tandoori Tikki',
+      'Jain Paneer Frankie',
+      'Cheese Quesadilla',
+      'Peri Peri Fries',
+      'Double Cheese Burger',
+      'Frankie Station Sp.',
     ];
     let wordIdx = 0;
     const hintEl = document.getElementById('search-anim-hint');
@@ -3550,13 +3577,13 @@
     const slides = [
       {
         kicker: 'CRAFTED FRESH IN BEIGE-GOLD TAWA BUTTER • NO NON-VEG',
-        title: 'Fresh Pure Veg & Cheese Frankies',
-        sub: 'Switch cleanly between Classic Veg and Loaded Cheese rolls, customize your spice, and track every flip on the live counter.',
+        title: 'Fresh Frankies, Quesadillas, Fries & Burgers',
+        sub: 'Explore Pure Veg & Jain Frankies, crispy Quesadillas, loaded Fries & Burgers — customize your spice and track live!',
       },
       {
-        kicker: 'MELTED CHEESE & MALAI PANEER SPECIALS',
-        title: 'Top Selling Cheese Overload & Paneer',
-        sub: 'Grated cheese, spicy Schezwan paneer cubes & creamy eggless garlic mayo toasted fresh to order.',
+        kicker: 'JAIN FRANKIES • LOADED QUESADILLAS • BURGERS & FRIES',
+        title: 'Zero Onion/Garlic Jain Rolls & Mexican Bites',
+        sub: 'Dedicated Jain preparation plus sizzling Quesadillas, Peri-Peri & Mac-Cheese Fries, and crispy Veg Burgers.',
       },
       {
         kicker: 'LIVE KITCHEN TOKEN TRACKING • 8–12 MINS PREP',

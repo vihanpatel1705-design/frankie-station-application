@@ -72,6 +72,7 @@ html[data-theme='dark'] {
   --amber-text: #fcd34d;
   --rose-bg: #3b1721;
   --orange: #fb923c;
+  --orange-hover: #fdba74;
   --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.36);
   --shadow-modal: 0 22px 50px rgba(0, 0, 0, 0.65);
 }
@@ -2610,6 +2611,7 @@ html[data-theme='dark'] .btn-clear-tray-page {
 .pay-badge-paytm { background: #00baf2; }
 .pay-badge-phonepe { background: #5f259f; }
 .pay-badge-rzp { background: #072654; }
+.pay-badge-upi { background: #ea580c; }
 
 .pay-app-info {
   flex: 1;
@@ -4035,6 +4037,11 @@ html[data-theme='dark'] .cancelled-tracker-banner {
   justify-content: center;
   padding: 14px;
   z-index: 120;
+}
+
+html[data-theme='dark'] .modal-backdrop {
+  background: rgba(8, 6, 5, 0.74);
+  backdrop-filter: blur(2px);
 }
 
 .modal-box {
@@ -6256,4 +6263,294 @@ html[data-theme='dark'] .fs-skel-block {
 html[data-theme='dark'] .fb-sync-pill.is-synced {
   background: rgba(16, 185, 129, 0.18);
   color: #34d399;
+}
+
+/* Laptop/Desktop Only Live UPI QR Card & Enlarged QR Popup */
+.pay-laptop-qr-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.pay-laptop-qr-wrap.hidden {
+  display: none;
+}
+
+.pay-laptop-qr-card {
+  padding: 13px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--orange-border);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-theme='dark'] .pay-laptop-qr-card {
+  background: var(--bg-card);
+  border-color: var(--orange-border);
+}
+
+.pay-app-tile.is-selected-qr,
+.pay-other-upi-btn.is-selected-qr {
+  border-color: var(--orange-bright);
+  box-shadow: 0 0 0 1px var(--orange-bright);
+  background: var(--orange-soft);
+}
+
+html[data-theme='dark'] .pay-app-tile.is-selected-qr,
+html[data-theme='dark'] .pay-other-upi-btn.is-selected-qr {
+  border-color: var(--orange-bright);
+  background: rgba(234, 88, 12, 0.14);
+}
+
+.pay-laptop-qr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pay-laptop-qr-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--orange-soft);
+  border: 1px solid var(--orange-border);
+  color: var(--orange-hover);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.pay-qr-expand-btn {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--beige-soft);
+  color: var(--text-main);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pay-qr-expand-btn:hover {
+  border-color: var(--orange-bright);
+  color: var(--orange);
+}
+
+.pay-laptop-qr-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pay-laptop-qr-svg {
+  width: 114px;
+  height: 114px;
+  padding: 6px;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1.5px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+@media (min-width: 681px) {
+  .pay-page-shell {
+    padding: 20px 28px 24px;
+    min-height: auto;
+  }
+
+  .pay-page-topbar {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+
+  .pay-order-summary-strip {
+    padding: 13px 18px;
+    margin-bottom: 16px;
+  }
+
+  #pay-step-online {
+    gap: 12px;
+  }
+
+  #pay-step-online .pay-online-apps-grid {
+    gap: 12px;
+  }
+
+  #pay-step-online .pay-app-tile {
+    min-height: 68px;
+    padding: 12px 16px;
+  }
+
+  #pay-step-online .pay-other-upi-btn {
+    padding: 12px 16px;
+  }
+}
+
+.pay-laptop-qr-svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pay-laptop-qr-missing {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 8px;
+}
+
+.pay-laptop-qr-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pay-laptop-qr-amt {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--orange-hover);
+}
+
+.pay-laptop-qr-payee {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.pay-laptop-qr-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.pay-upi-direct-qr {
+  width: 158px;
+  height: 158px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pay-upi-direct-qr.hidden {
+  display: none;
+}
+
+.pay-upi-direct-qr svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.modal-cust-qr-box {
+  max-width: 390px;
+}
+
+.cust-qr-modal-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.cust-qr-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.cust-qr-modal-amt {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--orange-hover);
+}
+
+html[data-theme='dark'] .cust-qr-modal-amt,
+html[data-theme='dark'] .pay-laptop-qr-amt {
+  color: #fb923c;
+}
+
+.cust-qr-modal-svg-wrap {
+  width: 240px;
+  height: 240px;
+  padding: 12px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1.5px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cust-qr-modal-svg-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cust-qr-modal-upi-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cust-qr-modal-upi-row.hidden {
+  display: none;
+}
+
+.cust-qr-modal-upi-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--beige-soft);
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--text-main);
+}
+
+html[data-theme='dark'] .cust-qr-modal-upi-pill {
+  background: #241b16;
+  color: #f6ede4;
+}
+
+.cust-qr-modal-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.cust-qr-modal-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .pay-laptop-qr-body {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pay-laptop-qr-meta {
+    align-items: center;
+  }
 }

@@ -259,12 +259,19 @@
     return (
       item.category === 'Paneer & Cheese' ||
       (item.ingredients_text || '').toLowerCase().includes('cheese') ||
-      (item.name || '').toLowerCase().includes('cheese')
+      (item.name || '').toLowerCase().includes('cheese') ||
+      (item.name || '').toLowerCase().includes('cheesy')
     );
   }
 
   function isVegWrapItem(item) {
-    return item.category === 'Veg';
+    return (
+      item.category === 'Veg' ||
+      item.category === 'Jain Frankie' ||
+      item.category === 'Fries' ||
+      item.category === 'Burgers' ||
+      item.category === 'Quesadillas'
+    );
   }
 
   function fillProfileFormFields() {
@@ -392,12 +399,24 @@
   const payCheckoutState = {
     step: 'main', // 'main' | 'online' | 'upi' | 'gateway'
     onlineApp: 'gpay',
+    inlineQrAppLabel: 'UPI (QR Scan)',
     gwMode: 'razorpay',
     awaitingNativeUpi: false,
     awaitingNativeMethod: 'UPI (Google Pay)',
     submitting: false,
     pendingOrderPayload: null,
   };
+
+  function isMobileOrNativeAppDevice() {
+    const hasNativeBridge = Boolean(
+      window.FrankieAndroidBridge &&
+      typeof window.FrankieAndroidBridge.launchUpiPayment === 'function'
+    );
+    if (hasNativeBridge) return true;
+    return /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(
+      navigator.userAgent || ''
+    );
+  }
 
   const ONLINE_APP_META = {
     gpay: { label: 'Google Pay UPI', shortName: 'Google Pay', methodLabel: 'UPI (Google Pay)', schemePrefix: 'tez://upi/pay', androidPkg: 'com.google.android.apps.nbu.paisa.user', badge: 'G', badgeCls: 'is-gpay' },
@@ -520,6 +539,116 @@
         titleEl.textContent = 'Choose Payment Method';
       }
     }
+    if (step === 'online') {
+      renderLaptopOnlineQr();
+    }
+  }
+
+  function renderLaptopOnlineQr() {
+    const wrapEl = document.getElementById('pay-laptop-qr-wrap');
+    if (!wrapEl) return;
+    if (isMobileOrNativeAppDevice()) {
+      wrapEl.classList.add('hidden');
+      return;
+    }
+
+    wrapEl.classList.remove('hidden');
+    const appKey = ONLINE_APP_META[payCheckoutState.onlineApp] ? payCheckoutState.onlineApp : 'gpay';
+    document.querySelectorAll('#view-payment [data-online-app]').forEach((tile) => {
+      tile.classList.toggle('is-selected-qr', tile.dataset.onlineApp === appKey);
+    });
+    const meta = ONLINE_APP_META[appKey];
+    const appShort = meta.shortName || meta.label;
+    const totals = getCheckoutCartTotals();
+    const nextToken = menuState.next_order_number || 114;
+    const upiData = buildUpiParams(totals.total, nextToken, '', appKey);
+
+    const badgeEl = document.getElementById('pay-laptop-qr-badge');
+    const expandBtn = document.getElementById('btn-cust-expand-upi-qr');
+    const svgBox = document.getElementById('pay-laptop-qr-svg');
+    const amtEl = document.getElementById('pay-laptop-qr-amt');
+    const payeeEl = document.getElementById('pay-laptop-qr-payee');
+    const hintEl = document.getElementById('pay-laptop-qr-hint');
+    const upiRow = document.getElementById('pay-laptop-upi-row');
+    const upiCode = document.getElementById('pay-laptop-upi-code');
+    const demoNote = document.getElementById('pay-laptop-qr-demo-note');
+    const confirmBtn = document.getElementById('btn-pay-laptop-qr-confirm');
+
+    if (badgeEl) badgeEl.textContent = `${appShort} • Scan & Pay`;
+    if (amtEl) amtEl.textContent = `Pay ₹${totals.total}`;
+    if (payeeEl) payeeEl.textContent = `To ${upiData.shopName} • Token #${nextToken}`;
+
+    if (!upiData.hasRealUpi || !window.FrankiePosQr) {
+      if (svgBox) svgBox.innerHTML = '<div class="pay-laptop-qr-missing">UPI Setup Needed</div>';
+      if (expandBtn) expandBtn.classList.add('hidden');
+      if (upiRow) upiRow.classList.add('hidden');
+      if (hintEl) hintEl.textContent = 'Add SHOP_UPI_ID in .env to enable scannable QR code on laptop.';
+      if (demoNote) {
+        demoNote.classList.remove('hidden');
+        demoNote.innerHTML = '<strong>UPI Setup Needed:</strong> Add your real merchant <code>SHOP_UPI_ID</code> in <code>.env</code> and rebuild so customers on laptop can scan the live QR code.';
+      }
+      if (confirmBtn) confirmBtn.textContent = 'Test Order via UPI QR (Demo) →';
+      return;
+    }
+
+    if (demoNote) demoNote.classList.add('hidden');
+    if (expandBtn) expandBtn.classList.remove('hidden');
+    if (svgBox) svgBox.innerHTML = window.FrankiePosQr.renderSvg(upiData.standardUpiUri, 132);
+    if (hintEl) hintEl.textContent = 'Scan with Google Pay, PhonePe, Paytm, or BHIM on your phone.';
+    if (upiRow && upiCode) {
+      upiRow.classList.remove('hidden');
+      upiCode.textContent = upiData.shopId;
+    }
+    if (confirmBtn) {
+      confirmBtn.textContent = `I've Paid ₹${totals.total} — Confirm & Get Token →`;
+    }
+  }
+
+  function openCustQrPopupModal(appKey) {
+    if (isMobileOrNativeAppDevice()) return false;
+    const chosenKey = ONLINE_APP_META[appKey] ? appKey : (payCheckoutState.onlineApp || 'gpay');
+    payCheckoutState.onlineApp = chosenKey;
+    const meta = ONLINE_APP_META[chosenKey];
+    payCheckoutState.inlineQrAppLabel = meta.methodLabel || 'UPI (QR Scan)';
+    renderLaptopOnlineQr();
+
+    const appShort = meta.shortName || meta.label;
+    const totals = getCheckoutCartTotals();
+    const nextToken = menuState.next_order_number || 114;
+    const upiData = buildUpiParams(totals.total, nextToken, '', chosenKey);
+
+    const titleEl = document.getElementById('cust-qr-modal-title');
+    const subEl = document.getElementById('cust-qr-modal-sub');
+    const amtEl = document.getElementById('cust-qr-modal-amt');
+    const svgWrap = document.getElementById('cust-qr-modal-svg');
+    const upiRow = document.getElementById('cust-qr-modal-upi-row');
+    const upiCode = document.getElementById('cust-qr-modal-upi-id');
+    const hintEl = document.getElementById('cust-qr-modal-hint');
+    const confirmBtn = document.getElementById('btn-cust-qr-confirm');
+
+    if (titleEl) titleEl.textContent = 'Scan & Pay via UPI';
+    if (subEl) subEl.textContent = `${upiData.shopName} • ${appShort} • Token #${nextToken}`;
+    if (amtEl) amtEl.textContent = `Pay ₹${totals.total}`;
+
+    if (!upiData.hasRealUpi || !window.FrankiePosQr) {
+      if (svgWrap) svgWrap.innerHTML = '<div class="pay-laptop-qr-missing">Set SHOP_UPI_ID in .env to show live QR</div>';
+      if (upiRow) upiRow.classList.add('hidden');
+      if (hintEl) hintEl.textContent = 'Merchant UPI ID is not configured yet.';
+      if (confirmBtn) confirmBtn.textContent = `Test Order via ${appShort} (Demo) →`;
+    } else {
+      if (svgWrap) svgWrap.innerHTML = window.FrankiePosQr.renderSvg(upiData.standardUpiUri, 220);
+      if (upiRow && upiCode) {
+        upiRow.classList.remove('hidden');
+        upiCode.textContent = upiData.shopId;
+      }
+      if (hintEl) {
+        hintEl.textContent = `Open ${appShort} (or any UPI app) on your phone, scan this QR code, pay ₹${totals.total}, then click confirm below.`;
+      }
+      if (confirmBtn) confirmBtn.textContent = `I've Paid ₹${totals.total} — Confirm & Get Token →`;
+    }
+
+    openModal('modal-cust-upi-qr');
+    return true;
   }
 
   function renderUpiProcessStep(appKey, options = {}) {
@@ -534,6 +663,7 @@
     const pillEl = document.getElementById('pay-upi-selected-app-pill');
     const modeTagEl = document.getElementById('pay-upi-mode-tag');
     const badgeEl = document.getElementById('pay-upi-direct-badge');
+    const qrBoxEl = document.getElementById('pay-upi-direct-qr');
     const statusEl = document.getElementById('pay-upi-intent-status');
     const amtEl = document.getElementById('pay-upi-qr-amt');
     const payeeEl = document.getElementById('pay-upi-qr-payee');
@@ -548,15 +678,26 @@
       typeof window.FrankieAndroidBridge.launchUpiPayment === 'function'
     );
     const isAndroidWeb = /Android/i.test(navigator.userAgent || '') && !hasNativeBridge;
-    const isMobileWeb = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') && !hasNativeBridge;
+    const isMobileWeb = isMobileOrNativeAppDevice() && !hasNativeBridge;
+    const isDesktopLaptop = !isMobileOrNativeAppDevice();
 
     if (pillEl) pillEl.textContent = meta.label || appShort;
     if (badgeEl) {
       badgeEl.textContent = meta.badge || '₹';
       badgeEl.className = `pay-upi-direct-badge ${meta.badgeCls || 'is-other'}`;
+      badgeEl.classList.toggle('hidden', isDesktopLaptop && upiData.hasRealUpi && Boolean(window.FrankiePosQr));
+    }
+    if (qrBoxEl) {
+      if (isDesktopLaptop && upiData.hasRealUpi && window.FrankiePosQr) {
+        qrBoxEl.classList.remove('hidden');
+        qrBoxEl.innerHTML = window.FrankiePosQr.renderSvg(upiData.standardUpiUri, 150);
+      } else {
+        qrBoxEl.classList.add('hidden');
+        qrBoxEl.innerHTML = '';
+      }
     }
     if (modeTagEl) {
-      modeTagEl.textContent = upiData.hasRealUpi ? 'Direct UPI Intent' : 'Setup Needed';
+      modeTagEl.textContent = !upiData.hasRealUpi ? 'Setup Needed' : (isDesktopLaptop ? 'Scan & Pay QR' : 'Direct UPI Intent');
       modeTagEl.classList.toggle('is-demo', !upiData.hasRealUpi);
     }
     if (amtEl) amtEl.textContent = `Pay ₹${totals.total}`;
@@ -568,7 +709,7 @@
       } else if (hasNativeBridge || isMobileWeb) {
         statusEl.textContent = `Opening ${appShort} directly on your phone to enter your UPI PIN.`;
       } else {
-        statusEl.textContent = `Direct ${appShort} app launch runs on your Android phone (Chrome mobile or APK). Open this link on your phone to pay directly.`;
+        statusEl.textContent = `Scan this QR code with ${appShort} (or any UPI app) on your phone to pay.`;
       }
     }
 
@@ -581,10 +722,6 @@
         demoNoteEl.classList.remove('hidden');
         demoNoteEl.innerHTML =
           `<strong>Direct Phone UPI Setup Needed:</strong> Add your real merchant <code>SHOP_UPI_ID</code> in <code>.env</code> (e.g. <code>yourbusiness@okhdfcbank</code>) and deploy, so clicking <strong>${appShort}</strong> opens your UPI PIN screen directly on your phone (no QR code needed). You can still test the order flow below.`;
-      } else if (!hasNativeBridge && !isMobileWeb) {
-        demoNoteEl.classList.remove('hidden');
-        demoNoteEl.innerHTML =
-          `<strong>On Laptop Browser:</strong> Apps like <strong>${appShort}</strong> can only open natively on your mobile phone. Open <strong>https://frankie-station-dc4a1.web.app</strong> or the Android APK on your phone to jump straight into <strong>${appShort}</strong>.`;
       } else {
         demoNoteEl.classList.add('hidden');
       }
@@ -1098,12 +1235,18 @@
       if (ui.vegCheeseMode === 'cheese' && !isCheeseItem(item)) return false;
 
       // Icon filter strip
+      if (ui.iconFilter === 'frankies' && !['Veg', 'Paneer & Cheese', 'Special'].includes(item.category)) return false;
+      if (ui.iconFilter === 'jain' && item.category !== 'Jain Frankie') return false;
+      if (ui.iconFilter === 'quesadillas' && item.category !== 'Quesadillas') return false;
+      if (ui.iconFilter === 'fries' && item.category !== 'Fries') return false;
+      if (ui.iconFilter === 'burgers' && item.category !== 'Burgers') return false;
       if (ui.iconFilter === 'under99' && item.selling_price > 99) return false;
       if (ui.iconFilter === 'cheese' && !isCheeseItem(item)) return false;
       if (
         ui.iconFilter === 'special' &&
         item.category !== 'Special' &&
-        !(item.name || '').toLowerCase().includes('special')
+        !(item.name || '').toLowerCase().includes('special') &&
+        !(item.name || '').toLowerCase().includes('sp.')
       ) {
         return false;
       }
@@ -1186,6 +1329,14 @@
         const inCartQty = getItemQtyInCart(item.id);
         const topLabel = item.is_bestseller ? 'TOP SELLING' : isCheeseItem(item) ? 'CHEESE PICK' : 'PURE VEG';
         const priceBadge = item.selling_price <= 99 ? `ONLY ₹${item.selling_price}` : `AT ₹${item.selling_price}`;
+        const addBtnLabel =
+          item.category === 'Quesadillas'
+            ? '+ Add Quesadilla'
+            : item.category === 'Fries'
+            ? '+ Add Fries'
+            : item.category === 'Burgers'
+            ? '+ Add Burger'
+            : '+ Add Roll';
         const actionHtml =
           inCartQty > 0
             ? `
@@ -1195,7 +1346,7 @@
                 <button type="button" class="stepper-btn js-card-inc" data-id="${item.id}">+</button>
               </div>
             `
-            : `<button type="button" class="btn-add-food js-card-add" data-id="${item.id}" style="width:100%;" ${item.available_qty <= 0 ? 'disabled' : ''}>${item.available_qty <= 0 ? 'Sold Out' : '+ Add Roll'}</button>`;
+            : `<button type="button" class="btn-add-food js-card-add" data-id="${item.id}" style="width:100%;" ${item.available_qty <= 0 ? 'disabled' : ''}>${item.available_qty <= 0 ? 'Sold Out' : addBtnLabel}</button>`;
 
         return `
           <article class="spot-card">
@@ -1251,8 +1402,8 @@
     });
 
     titleEl.textContent = q
-      ? `${matches.length} Frankie match${matches.length === 1 ? '' : 'es'} for "${ui.search.trim()}"`
-      : `Frankie Types & Menu (${matches.length} rolls)`;
+      ? `${matches.length} menu match${matches.length === 1 ? '' : 'es'} for "${ui.search.trim()}"`
+      : `Full Menu & Categories (${matches.length} items)`;
 
     if (!matches.length) {
       resultsEl.innerHTML = `<div class="search-empty-msg">No Frankie matches that filter. Try another type tab above.</div>`;
@@ -1390,12 +1541,12 @@
     if (pillEl) {
       pillEl.textContent = isFiltered
         ? `✦ Showing ${shownCount} of ${totalCount} ✦`
-        : `✦ End of Menu (${shownCount} Fresh Rolls) ✦`;
+        : `✦ End of Menu (${shownCount} Fresh Items) ✦`;
     }
     if (subEl) {
       subEl.textContent = isFiltered
-        ? `Showing ${shownCount} matching Frankie${shownCount === 1 ? '' : 's'} • Tap below to view all ${totalCount} items`
-        : `All ${totalCount} Pure Veg & Loaded Cheese Frankies shown above • Prepared fresh to order`;
+        ? `Showing ${shownCount} matching item${shownCount === 1 ? '' : 's'} • Tap below to view all ${totalCount} items`
+        : `All ${totalCount} Pure Veg Frankies, Jain Rolls, Quesadillas, Fries & Burgers shown above`;
     }
     if (resetBtn) {
       resetBtn.classList.toggle('hidden', !isFiltered);
@@ -1423,21 +1574,26 @@
     const list = getFilteredItems();
 
     const modeTitleMap = {
-      all: 'All Pure Veg & Cheese Frankies',
-      veg: 'Pure Veg Wraps (Classic Potato & Tikki)',
-      cheese: 'Cheese & Malai Paneer Frankies',
+      all: 'All Pure Veg Menu Items',
+      veg: 'Pure Veg Menu (Frankies, Jain, Quesadillas, Fries & Burgers)',
+      cheese: 'Cheese & Malai Paneer Specials',
     };
     const iconTitleMap = {
-      under99: 'Frankies Under ₹99',
-      cheese: 'Cheese Frankies',
-      special: 'Franki Station Special',
-      fast10: '10-Min Quick Grill Frankies',
-      favorites: 'Your Saved Frankies',
+      frankies: 'Pure Veg & Cheese Frankies',
+      jain: 'Jain Frankies (No Onion • No Garlic • No Potato)',
+      quesadillas: 'Loaded Quesadillas',
+      fries: 'Crispy & Loaded Fries',
+      burgers: 'Fresh Pure Veg Burgers',
+      under99: 'Pocket Friendly Bites Under ₹99',
+      cheese: 'Melted Cheese & Paneer Picks',
+      special: 'Frankie Station Specials',
+      fast10: '10-Min Quick Grill Items',
+      favorites: 'Your Saved Favorites',
     };
     document.getElementById('menu-heading').textContent =
       iconTitleMap[ui.iconFilter] || modeTitleMap[ui.vegCheeseMode] || modeTitleMap.all;
     document.getElementById('menu-results-summary').textContent =
-      `Showing ${list.length} freshly made Frankie${list.length === 1 ? '' : 's'} (100% Vegetarian)`;
+      `Showing ${list.length} freshly made item${list.length === 1 ? '' : 's'} (100% Pure Vegetarian)`;
 
     const grid = document.getElementById('menu-grid');
     if (!list.length) {
@@ -2393,6 +2549,7 @@
 
         myOrders = [data.order, ...(myOrders || []).filter((o) => o.order_number !== data.order.order_number)];
         renderAll();
+        closeModal('modal-cust-upi-qr');
         if (activeTab === 'payment' || activeTab === 'tray') {
           switchTab('track');
         }
@@ -2530,7 +2687,11 @@
 
     const onlineChoiceBtn = document.getElementById('btn-pay-choice-online');
     if (onlineChoiceBtn) {
-      onlineChoiceBtn.addEventListener('click', () => setPaymentModalStep('online'));
+      onlineChoiceBtn.addEventListener('click', () => {
+        payCheckoutState.onlineApp = 'gpay';
+        payCheckoutState.inlineQrAppLabel = 'UPI (QR Scan)';
+        setPaymentModalStep('online');
+      });
     }
 
     const cardsChoiceBtn = document.getElementById('btn-pay-choice-cards');
@@ -2540,31 +2701,77 @@
       });
     }
 
-    // Selecting Google Pay / Paytm / PhonePe / Razorpay / Other UPI directly proceeds to payment
+    // Mobile phone / Android APK: launch native UPI app directly (unchanged).
+    // Laptop / Desktop: pop up large Scan & Pay UPI QR code directly!
     document.querySelectorAll('#view-payment [data-online-app]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const appKey = btn.dataset.onlineApp;
         if (appKey === 'razorpay') {
           launchRazorpayCheckoutOrPreview('razorpay', btn);
+        } else if (!isMobileOrNativeAppDevice()) {
+          openCustQrPopupModal(appKey);
         } else {
           renderUpiProcessStep(appKey, { autoTriggerApp: true });
         }
       });
     });
 
-    const copyUpiBtn = document.getElementById('btn-pay-copy-upi');
-    if (copyUpiBtn) {
-      copyUpiBtn.addEventListener('click', async () => {
-        const upi = String(paymentConfig.shopUpiId || '').trim();
-        if (!upi) return;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(upi);
-            showToast(`Copied UPI ID: ${upi}`);
-          }
-        } catch {
-          showToast(`UPI ID: ${upi}`);
+    async function copyMerchantUpiId() {
+      const upi = String(paymentConfig.shopUpiId || '').trim();
+      if (!upi) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(upi);
+          showToast(`Copied UPI ID: ${upi}`);
+          return;
         }
+      } catch {
+        // Fallback toast below
+      }
+      showToast(`UPI ID: ${upi}`);
+    }
+
+    const copyUpiBtn = document.getElementById('btn-pay-copy-upi');
+    if (copyUpiBtn) copyUpiBtn.addEventListener('click', copyMerchantUpiId);
+    const copyLaptopUpiBtn = document.getElementById('btn-cust-copy-upi');
+    if (copyLaptopUpiBtn) copyLaptopUpiBtn.addEventListener('click', copyMerchantUpiId);
+    const copyModalUpiBtn = document.getElementById('btn-cust-modal-copy-upi');
+    if (copyModalUpiBtn) copyModalUpiBtn.addEventListener('click', copyMerchantUpiId);
+
+    const expandCustQrBtn = document.getElementById('btn-cust-expand-upi-qr');
+    const inlineCustQrSvg = document.getElementById('pay-laptop-qr-svg');
+    if (expandCustQrBtn) {
+      expandCustQrBtn.addEventListener('click', () => openCustQrPopupModal(payCheckoutState.onlineApp || 'gpay'));
+    }
+    if (inlineCustQrSvg) {
+      inlineCustQrSvg.addEventListener('click', () => openCustQrPopupModal(payCheckoutState.onlineApp || 'gpay'));
+      inlineCustQrSvg.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCustQrPopupModal(payCheckoutState.onlineApp || 'gpay');
+        }
+      });
+    }
+
+    const laptopQrConfirmBtn = document.getElementById('btn-pay-laptop-qr-confirm');
+    if (laptopQrConfirmBtn) {
+      laptopQrConfirmBtn.addEventListener('click', () => {
+        submitCustomerOrder(payCheckoutState.inlineQrAppLabel || 'UPI (QR Scan)', laptopQrConfirmBtn);
+      });
+    }
+
+    const modalQrConfirmBtn = document.getElementById('btn-cust-qr-confirm');
+    if (modalQrConfirmBtn) {
+      modalQrConfirmBtn.addEventListener('click', () => {
+        const meta = ONLINE_APP_META[payCheckoutState.onlineApp] || ONLINE_APP_META.gpay;
+        submitCustomerOrder(meta.methodLabel || 'UPI (QR Scan)', modalQrConfirmBtn);
+      });
+    }
+
+    const custQrModalBackdrop = document.getElementById('modal-cust-upi-qr');
+    if (custQrModalBackdrop) {
+      custQrModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === custQrModalBackdrop) closeModal('modal-cust-upi-qr');
       });
     }
 
@@ -3343,10 +3550,11 @@
     // 1. Zomato-style rotating animated search suggestions
     const words = [
       'Veg Aloo Frankie',
-      'Schezwan Paneer',
-      'Cheese Overload',
-      'Station Special',
-      'Tandoori Tikki',
+      'Jain Paneer Frankie',
+      'Cheese Quesadilla',
+      'Peri Peri Fries',
+      'Double Cheese Burger',
+      'Frankie Station Sp.',
     ];
     let wordIdx = 0;
     const hintEl = document.getElementById('search-anim-hint');
@@ -3369,13 +3577,13 @@
     const slides = [
       {
         kicker: 'CRAFTED FRESH IN BEIGE-GOLD TAWA BUTTER • NO NON-VEG',
-        title: 'Fresh Pure Veg & Cheese Frankies',
-        sub: 'Switch cleanly between Classic Veg and Loaded Cheese rolls, customize your spice, and track every flip on the live counter.',
+        title: 'Fresh Frankies, Quesadillas, Fries & Burgers',
+        sub: 'Explore Pure Veg & Jain Frankies, crispy Quesadillas, loaded Fries & Burgers — customize your spice and track live!',
       },
       {
-        kicker: 'MELTED CHEESE & MALAI PANEER SPECIALS',
-        title: 'Top Selling Cheese Overload & Paneer',
-        sub: 'Grated cheese, spicy Schezwan paneer cubes & creamy eggless garlic mayo toasted fresh to order.',
+        kicker: 'JAIN FRANKIES • LOADED QUESADILLAS • BURGERS & FRIES',
+        title: 'Zero Onion/Garlic Jain Rolls & Mexican Bites',
+        sub: 'Dedicated Jain preparation plus sizzling Quesadillas, Peri-Peri & Mac-Cheese Fries, and crispy Veg Burgers.',
       },
       {
         kicker: 'LIVE KITCHEN TOKEN TRACKING • 8–12 MINS PREP',

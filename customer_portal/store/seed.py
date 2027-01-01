@@ -1,23 +1,19 @@
 from django.db import transaction
 from django.utils import timezone
 
+from .catalog_data import IMAGE_SLUG_BY_NAME, MENU_BOARD_ITEMS
 from .models import CustomerOrder, CustomerOrderItem, MenuItem, StoreMeta, round_half_up
 
 
 IMAGE_BY_NAME = {
-    'Classic Veg Aloo Frankie': '/static/store/images/classic-veg-aloo.jpg',
-    'Schezwan Paneer Frankie': '/static/store/images/schezwan-paneer.jpg',
-    'Cheese Mayo Veg Frankie': '/static/store/images/cheese-mayo-veg.jpg',
-    'Tandoori Aloo Tikki Frankie': '/static/store/images/tandoori-aloo-tikki.jpg',
-    'Classic Chesse Overload Frankie': '/static/store/images/cheese-overload.jpg',
-    'Franki Station Special': '/static/store/images/station-special.jpg',
-    'Classic Veg Frankie': '/static/store/images/classic-veg.jpg',
+    name: f'/static/store/images/{slug}'
+    for name, slug in IMAGE_SLUG_BY_NAME.items()
 }
 
 
 @transaction.atomic
 def seed_customer_store(force=False):
-    """Populate standalone customer store with the exact 7 Frankie Station menu items & sample trackable orders."""
+    """Populate standalone customer store with full Frankie Station menu & sample trackable orders."""
     if not force and MenuItem.objects.exists():
         return
 
@@ -121,6 +117,24 @@ def seed_customer_store(force=False):
             7,
         ),
     ]
+
+    next_order_idx = 8
+    for item in MENU_BOARD_ITEMS:
+        ing_txt = ' • '.join(ing_name for ing_name, _ in item['bom'])
+        items_spec.append((
+            item['name'],
+            item['category'],
+            item['description'],
+            ing_txt,
+            item['selling_price'],
+            f"/static/store/images/{item['image_slug']}",
+            35,
+            bool(item.get('is_bestseller')),
+            int(item.get('prep_minutes') or 10),
+            item.get('spice_tag') or 'Medium',
+            next_order_idx,
+        ))
+        next_order_idx += 1
 
     menu_map = {}
     for name, cat, desc, ing_text, price, img, qty, best, mins, spice, order_idx in items_spec:

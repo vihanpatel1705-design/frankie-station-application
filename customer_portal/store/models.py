@@ -30,6 +30,10 @@ class MenuItem(models.Model):
         ('Veg', 'Veg'),
         ('Paneer & Cheese', 'Paneer & Cheese'),
         ('Special', 'Special'),
+        ('Jain Frankie', 'Jain Frankie'),
+        ('Quesadillas', 'Quesadillas'),
+        ('Fries', 'Fries'),
+        ('Burgers', 'Burgers'),
     ]
 
     name = models.CharField(max_length=150)

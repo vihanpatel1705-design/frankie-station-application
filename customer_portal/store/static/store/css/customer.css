@@ -2611,6 +2611,7 @@ html[data-theme='dark'] .btn-clear-tray-page {
 .pay-badge-paytm { background: #00baf2; }
 .pay-badge-phonepe { background: #5f259f; }
 .pay-badge-rzp { background: #072654; }
+.pay-badge-upi { background: #ea580c; }
 
 .pay-app-info {
   flex: 1;
