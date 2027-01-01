@@ -903,3 +903,9 @@ class PosSqliteSourceColumnSyncTests(TestCase):
         self.assertIn('Double Cheese Burger', bridge_js)
         self.assertIn('Cheese Chilli Paneer Jain Frankie', bridge_js)
         self.assertIn("'_menu_v2'", bridge_js)
+
+        # Official Frankie Station chef logo wired across templates & customer receipt modal
+        tmpl_dir = Path(__file__).resolve().parent / 'templates' / 'store'
+        for tpl_name in ('index.html', 'login.html', 'signup.html'):
+            self.assertIn('frankie-logo', (tmpl_dir / tpl_name).read_text(encoding='utf-8'))
+        self.assertIn('receipt-logo-img', js_src)

@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="images/frankie-logo.png" />
   <link rel="stylesheet" href="css/customer.css" />
 </head>
 <body>
@@ -22,10 +23,7 @@
     <div class="fs-loader-card">
       <div class="fs-loader-flame-ring">
         <div class="fs-loader-flame" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2c.5 3.2-1.5 5.2-3 7-1.2 1.5-2 3-2 4.8A5 5 0 0 0 12 19a5 5 0 0 0 5-5.2c0-2.5-1.5-4.3-2.5-5.8-.5 1.3-1.4 2-2.2 2.2.4-2.1.3-4.8-.3-8.2Z" fill="currentColor" stroke="none"/>
-            <path d="M12 19a2.5 2.5 0 0 1-2.5-2.5c0-1.4 1-2.4 2.5-3.8 1.5 1.4 2.5 2.4 2.5 3.8A2.5 2.5 0 0 1 12 19Z" fill="#B45309" stroke="none"/>
-          </svg>
+          <img src="images/frankie-logo-square.png" alt="Frankie Station" class="brand-logo-img" />
         </div>
       </div>
       <div class="fs-loader-brand">Frankie Station</div>
@@ -41,10 +39,7 @@
       <div class="header-brand-wrap">
         <a href="/" class="brand-icon-link" data-nav="menu" aria-label="Frankie Station Home">
           <div class="brand-icon" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2c.5 3.2-1.5 5.2-3 7-1.2 1.5-2 3-2 4.8A5 5 0 0 0 12 19a5 5 0 0 0 5-5.2c0-2.5-1.5-4.3-2.5-5.8-.5 1.3-1.4 2-2.2 2.2.4-2.1.3-4.8-.3-8.2Z" fill="currentColor" stroke="none"/>
-              <path d="M12 19a2.5 2.5 0 0 1-2.5-2.5c0-1.4 1-2.4 2.5-3.8 1.5 1.4 2.5 2.4 2.5 3.8A2.5 2.5 0 0 1 12 19Z" fill="#B45309" stroke="none"/>
-            </svg>
+            <img src="images/frankie-logo-square.png" alt="Frankie Station" class="brand-logo-img" />
           </div>
         </a>
         <button type="button" class="header-loc-btn" id="btn-live-location" title="Set or detect live location">
@@ -110,9 +105,10 @@
       <div class="beige-stage">
         <!-- Folder-Style Service Mode Tabs -->
         <div class="service-tabs-row" role="tablist" aria-label="Service Modes">
-          <button type="button" class="service-tab active" data-service="menu">
+          <button type="button" class="service-tab active" id="btn-service-full-menu" data-service="menu" aria-haspopup="true" aria-expanded="false">
             <svg class="svc-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
-            <span>Full Menu</span>
+            <span id="service-menu-label">Full Menu</span>
+            <span class="svc-caret" aria-hidden="true">▾</span>
           </button>
           <button type="button" class="service-tab" data-service="fast10">
             <span class="svc-badge">10 MIN</span>
@@ -129,8 +125,43 @@
           </button>
         </div>
 
+        <!-- Full Menu Category Dropdown -->
+        <div class="full-menu-dropdown hidden" id="full-menu-dropdown" role="menu" aria-label="Full Menu Categories">
+          <div class="fm-drop-head">Browse Full Menu Categories</div>
+          <div class="fm-drop-grid">
+            <button type="button" class="fm-drop-item active" data-fm-cat="all" role="menuitem">
+              <span class="fm-drop-name">All Full Menu</span>
+              <span class="fm-drop-tag">All 69 Items</span>
+            </button>
+            <button type="button" class="fm-drop-item" data-fm-cat="frankies" role="menuitem">
+              <span class="fm-drop-name">Frankie</span>
+              <span class="fm-drop-tag">Veg, Paneer &amp; Cheese</span>
+            </button>
+            <button type="button" class="fm-drop-item" data-fm-cat="jain" role="menuitem">
+              <span class="fm-drop-name">Jain Frankie</span>
+              <span class="fm-drop-tag">No Onion / Garlic / Potato</span>
+            </button>
+            <button type="button" class="fm-drop-item" data-fm-cat="fries" role="menuitem">
+              <span class="fm-drop-name">Fries</span>
+              <span class="fm-drop-tag">Classic, Peri-Peri &amp; Loaded</span>
+            </button>
+            <button type="button" class="fm-drop-item" data-fm-cat="burgers" role="menuitem">
+              <span class="fm-drop-name">Burger</span>
+              <span class="fm-drop-tag">Crispy Veg &amp; Cheese</span>
+            </button>
+            <button type="button" class="fm-drop-item" data-fm-cat="quesadillas" role="menuitem">
+              <span class="fm-drop-name">Quesadillas</span>
+              <span class="fm-drop-tag">Grilled Mexican Cheesy</span>
+            </button>
+            <button type="button" class="fm-drop-item" data-fm-cat="special" role="menuitem">
+              <span class="fm-drop-name">Special</span>
+              <span class="fm-drop-tag">Frankie Station Sp.</span>
+            </button>
+          </div>
+        </div>
+
         <div class="beige-stage-body">
-          <!-- Search Bar + Switchable VEG / CHEESE Toggle Button (No Non-Veg) -->
+          <!-- Search Bar + Pure Veg Toggle Button (No Non-Veg) -->
           <div class="search-toggle-row">
             <div class="search-pill-box" id="search-pill-box">
               <svg class="search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -155,34 +186,15 @@
               </span>
             </div>
 
-            <!-- Switchable VEG <-> CHEESE Toggle Button -->
+            <!-- Static Pure Veg Kitchen Badge (Green Veg Dot, No Toggle Button) -->
             <div
-              class="vc-switch-card"
+              class="vc-switch-card vc-pureveg-pill"
               id="veg-cheese-switch"
               data-mode="all"
-              role="group"
-              aria-label="Switch between Veg and Cheese Frankies"
+              aria-label="100% Pure Veg Kitchen"
             >
-              <div class="vc-labels-row">
-                <button type="button" class="vc-label-btn" data-vc="veg" title="Show Veg Frankies">
-                  <span class="veg-dot-xs"></span>VEG
-                </button>
-                <button type="button" class="vc-label-btn" data-vc="cheese" title="Show Cheese &amp; Paneer Frankies">
-                  <span class="cheese-dot-xs"></span>CHEESE
-                </button>
-              </div>
-              <button
-                type="button"
-                class="vc-track-btn"
-                id="btn-vc-cycle"
-                aria-label="Toggle Veg or Cheese filter"
-                title="Click to switch Veg / Cheese / All"
-              >
-                <span class="vc-track">
-                  <span class="vc-thumb"></span>
-                </span>
-                <span class="vc-mode-caption" id="vc-mode-caption">ALL</span>
-              </button>
+              <span class="veg-symbol" aria-hidden="true"><span></span></span>
+              <span class="pureveg-pill-text">Pure Veg</span>
             </div>
           </div>
 
@@ -212,24 +224,28 @@
               <span>All</span>
             </button>
             <button type="button" class="icon-filter-btn" data-filter="frankies">
-              <span class="icon-tile icon-tile-img"><img src="images/schezwan-paneer.jpg" alt="Frankies" /></span>
-              <span>Frankies</span>
+              <span class="icon-tile icon-tile-img"><img src="images/schezwan-paneer.jpg" alt="Frankie" /></span>
+              <span>Frankie</span>
             </button>
             <button type="button" class="icon-filter-btn" data-filter="jain">
               <span class="icon-tile icon-tile-img"><img src="images/jain-frankie.jpg" alt="Jain Frankie" /></span>
               <span>Jain Frankie</span>
-            </button>
-            <button type="button" class="icon-filter-btn" data-filter="quesadillas">
-              <span class="icon-tile icon-tile-img"><img src="images/quesadilla.jpg" alt="Quesadillas" /></span>
-              <span>Quesadillas</span>
             </button>
             <button type="button" class="icon-filter-btn" data-filter="fries">
               <span class="icon-tile icon-tile-img"><img src="images/fries.jpg" alt="Fries" /></span>
               <span>Fries</span>
             </button>
             <button type="button" class="icon-filter-btn" data-filter="burgers">
-              <span class="icon-tile icon-tile-img"><img src="images/burger.jpg" alt="Burgers" /></span>
-              <span>Burgers</span>
+              <span class="icon-tile icon-tile-img"><img src="images/burger.jpg" alt="Burger" /></span>
+              <span>Burger</span>
+            </button>
+            <button type="button" class="icon-filter-btn" data-filter="quesadillas">
+              <span class="icon-tile icon-tile-img"><img src="images/quesadilla.jpg" alt="Quesadillas" /></span>
+              <span>Quesadillas</span>
+            </button>
+            <button type="button" class="icon-filter-btn" data-filter="special">
+              <span class="icon-tile icon-tile-img"><img src="images/station-special.jpg" alt="Special" /></span>
+              <span>Special</span>
             </button>
             <button type="button" class="icon-filter-btn" data-filter="under99">
               <span class="icon-tile icon-tile-deal">₹99</span>
@@ -238,10 +254,6 @@
             <button type="button" class="icon-filter-btn" data-filter="cheese">
               <span class="icon-tile icon-tile-img"><img src="images/cheese-overload.jpg" alt="Cheese" /></span>
               <span>Cheese</span>
-            </button>
-            <button type="button" class="icon-filter-btn" data-filter="special">
-              <span class="icon-tile icon-tile-img"><img src="images/station-special.jpg" alt="Special" /></span>
-              <span>Special</span>
             </button>
             <button type="button" class="icon-filter-btn" data-filter="fast10">
               <span class="icon-tile icon-tile-fast">⚡</span>
@@ -368,6 +380,43 @@
             <div>
               <h2 class="menu-section-title" id="menu-heading">All Pure Veg Menu Items</h2>
               <div class="menu-results-sub" id="menu-results-summary">Showing freshly prepared Frankies, Jain, Quesadillas, Fries &amp; Burgers</div>
+            </div>
+            <div class="menu-cat-picker" id="menu-cat-picker">
+              <button type="button" class="menu-cat-btn" id="btn-menu-cat-picker" aria-haspopup="true" aria-expanded="false">
+                <span id="menu-cat-picker-label">Full Menu: All</span>
+                <span class="mc-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="menu-cat-popup hidden" id="menu-cat-popup" role="menu" aria-label="Choose Full Menu Category">
+                <div class="mc-pop-head">Select Category</div>
+                <button type="button" class="mc-pop-item active" data-fm-cat="all" role="menuitem">
+                  <span>All Full Menu</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+                <button type="button" class="mc-pop-item" data-fm-cat="frankies" role="menuitem">
+                  <span>Frankie</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+                <button type="button" class="mc-pop-item" data-fm-cat="jain" role="menuitem">
+                  <span>Jain Frankie</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+                <button type="button" class="mc-pop-item" data-fm-cat="fries" role="menuitem">
+                  <span>Fries</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+                <button type="button" class="mc-pop-item" data-fm-cat="burgers" role="menuitem">
+                  <span>Burger</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+                <button type="button" class="mc-pop-item" data-fm-cat="quesadillas" role="menuitem">
+                  <span>Quesadillas</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+                <button type="button" class="mc-pop-item" data-fm-cat="special" role="menuitem">
+                  <span>Special</span>
+                  <span class="mc-pop-radio"></span>
+                </button>
+              </div>
             </div>
           </div>
           <div class="menu-grid" id="menu-grid"></div>
@@ -830,7 +879,7 @@
           <button type="button" class="acc-menu-row" id="row-acc-vc-mode">
             <span class="acc-row-left">
               <span class="acc-svg-badge veg"><span class="veg-symbol" aria-hidden="true"><span></span></span></span>
-              <span>Veg / Cheese Mode</span>
+              <span>Pure Veg Dietary Filter</span>
             </span>
             <span class="acc-row-right"><span class="acc-row-count" id="acc-vc-mode-val">All</span> ›</span>
           </button>
@@ -1034,6 +1083,7 @@
             <div class="mod-item-name" id="mod-item-name"></div>
             <div class="mod-item-price" id="mod-item-price"></div>
             <div class="mod-item-desc" id="mod-item-desc"></div>
+            <div class="mod-img-disclaimer">*Image shown is for illustration only; actual product may vary.</div>
           </div>
         </div>
 
@@ -1153,7 +1203,7 @@
           <ul class="help-list">
             <li><strong>Average Prep Time:</strong> 8–12 minutes per order</li>
             <li><strong>Order Tracking:</strong> Watch steps 1 to 5 live on your Token Tracker</li>
-            <li><strong>Payment:</strong> Cash on Delivery, UPI (GPay, PhonePe, Razorpay, Others), or Card</li>
+            <li><strong>Payment:</strong> Cash on Delivery, UPI (GPay, Paytm, PhonePe, Others), or Card</li>
           </ul>
           <button type="button" class="btn-primary" style="width:100%;margin-top:8px;" data-close="modal-help">Got It</button>
         </div>

@@ -2160,8 +2160,14 @@
       `
       : '';
 
+    const brandLogoEl = document.querySelector('.brand-icon .brand-logo-img');
+    const brandLogoSrc = brandLogoEl ? brandLogoEl.getAttribute('src') : '';
+    const brandLogoTag = brandLogoSrc
+      ? `<img src="${escapeHtml(brandLogoSrc)}" alt="Frankie Station" class="receipt-logo-img" />`
+      : '';
+
     document.getElementById('receipt-paper').innerHTML = `
-      <div class="receipt-brand">🔥 FRANKIE STATION</div>
+      <div class="receipt-brand">${brandLogoTag}<span>FRANKIE STATION</span></div>
       <div class="receipt-token-big">Token #${order.order_number} • ${escapeHtml(order.status)}</div>
       <div class="receipt-meta">${escapeHtml(order.customer_name)} • ${escapeHtml(order.order_type)}</div>
       <div class="receipt-meta">${escapeHtml(order.time_label)} • ${escapeHtml(order.payment_method)}</div>

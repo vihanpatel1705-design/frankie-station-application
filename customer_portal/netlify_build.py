@@ -77,8 +77,9 @@ def build_netlify_site():
         h.update(built_asset.read_bytes())
     asset_ver = h.hexdigest()[:10]
 
-    for img in (STORE_DIR / 'static' / 'store' / 'images').glob('*.jpg'):
-        shutil.copy2(img, OUT_DIR / 'images' / img.name)
+    for ext in ('*.jpg', '*.png'):
+        for img in (STORE_DIR / 'static' / 'store' / 'images').glob(ext):
+            shutil.copy2(img, OUT_DIR / 'images' / img.name)
     for icon in (NETLIFY_SRC / 'icons').glob('*.png'):
         shutil.copy2(icon, OUT_DIR / 'images' / icon.name)
 
